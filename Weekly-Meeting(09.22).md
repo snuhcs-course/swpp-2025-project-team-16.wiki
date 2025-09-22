@@ -1,5 +1,4 @@
-# Weekly Meeting  
-## 2025.09.22  
+# 2025.09.22  
 
 Main topic: sheduling the whole process
 
