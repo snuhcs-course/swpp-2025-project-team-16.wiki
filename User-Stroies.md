@@ -6,6 +6,10 @@ In class work - user story and user acceptance criteria
 
 4. As a sports lover, I can correct my posture while following the workout schedule provided by the app with just one image upload, so that I prevent injuries and promote proper muscle growth.
 
+4. As a registered app user, I can make exercise schedule using AI so that improving sports level
+
+
+5.
 
 
 6. As a novice of sports, I can identify which equipments I need for my course level, so that I can shun away from getting in trouble at accepting proper equipment information.
