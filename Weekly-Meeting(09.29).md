@@ -8,7 +8,7 @@
 
 #### 임종빈
 - Pose model on-device에서 동작하도록 설정 완료 (MediaPipe 활용)  
-- Server GPU 관련 진행  
+- Server GPU conda 설치 (사용은 안할듯)
 
 #### 엄준호
 - Schedule 및 Level system 구상 진행 중  
