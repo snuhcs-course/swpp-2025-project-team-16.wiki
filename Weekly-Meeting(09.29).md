@@ -26,9 +26,14 @@
 
 #### 임종빈
 - 간단한 맨몸운동에 대해 개수 + 포즈 알고리즘 구현
+- 구현된 UI physical device에서 test
 
 #### 엄준호
 - Schedule, 달력 UI 구현
 
 #### 최민서
 - 쇼핑몰 API 탐색
+
+#### All 
+- 각자 구현 branch에 올리기
+- class diagram
