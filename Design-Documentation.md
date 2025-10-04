@@ -12,28 +12,28 @@
 
 * [3. Testing plan](#3-testing-plan) (Upcoming)
 
-## 1. Document Revision History
+# 1. Document Revision History
 
 |Version|Date|Description|
 |-------|----|-----------|
 |Rev.1.0|2025-09-29|Initial Version| 
 |Rev.1.1|2025-10-04|Initial contents applied|
 
-## 2. System Design
+# 2. System Design
 
-### 2.1 System Architecture
-
-(Upcoming)
-
-### 2.2 Class Diagrams
+## 2.1 System Architecture
 
 (Upcoming)
 
-### 2.3 Implementation Details
+## 2.2 Class Diagrams
 
 (Upcoming)
 
-## 3. Testing plan
+## 2.3 Implementation Details
+
+(Upcoming)
+
+# 3. Testing plan
 
 (Upcoming)
 
