@@ -24,8 +24,20 @@ Sportify leverages smartphone cameras and AI models to provide real-time posture
 * Amateur athletes and sports enthusiasts who want structured training without hiring an expensive coach.
 * Beginners who want to learn sports safely with proper posture guidance.
 * Individuals seeking motivation and personalized support to sustain consistent exercise habits.
+
 # 4. Competitive Landscape
-(Upcoming)
+
+Market competitors include **Nike Training Club** and **Freeletics**.  
+These apps mainly provide workout videos and general training plans.  
+
+Sportify differentiates itself by providing **real-time AI posture correction** and **personalized, AI-driven training plans**.  
+
+| Feature                        | Nike Training Club | Freeletics | Sportify |
+|--------------------------------|--------------------|------------|----------|
+| Generic workout videos         | O                  | O          | X        |
+| Personalized AI training plan  | X                  | O          | O        |
+| Real-time posture correction   | X                  | X          | O        |
+| Smart equipment recommendations| X                  | X          | O        |
 
 # 5. Functional Requirements
 
