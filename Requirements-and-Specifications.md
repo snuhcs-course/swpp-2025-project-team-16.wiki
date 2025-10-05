@@ -96,7 +96,7 @@ Functional requirements specify the mandatory features the application must incl
 
 Non-functional requirements describe how the application should perform, focusing on usability and reliability rather than specific features.  
 
-- **Performance / Latency**: The system should provide posture correction feedback within 1–2 seconds after an image is uploaded.  
+- **Performance / Latency**: The system should process real-time video input and provide posture correction feedback with minimal delay (e.g., within 1–2 seconds).  
 - **Scalability**: The service should support at least several thousand concurrent users without performance degradation.  
 - **Security & Privacy**: All personal data (ID, password, workout history) must be stored securely and encrypted. User data should not be shared with third parties without explicit consent.  
 - **Availability**: The application should be available 24/7 with minimal downtime.  
