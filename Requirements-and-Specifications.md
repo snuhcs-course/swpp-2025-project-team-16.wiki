@@ -104,4 +104,58 @@ Non-functional requirements describe how the application should perform, focusin
 - **Compatibility**: The app should work on modern Android devices (Samsung Galaxy Note 20 and above), with optional integration to wearables (e.g., Galaxy Watch).  
 
 # 7. User Interface Requirements
-(Upcoming)
+
+The following wireframes illustrate the main user flows of the Sportify application.  
+Each screen shows the user inputs, allowed interactions, and transitions to the next step.  
+
+---
+
+## 7.1 Login Flow
+![Login Flow](./docs/images/workflow1.png)
+
+- User enters email address → proceed to either sign up or password login.  
+- If registered → password screen → login success.  
+- If not registered → move to sign-up flow.  
+
+---
+
+## 7.2 Sign-up Flow
+![Sign-up Flow](./docs/images/workflow2-signup.png)
+
+- New users provide **name, email, password, password confirmation**.  
+- System validates inputs (e.g., mismatched passwords → error message).  
+- User selects **preferred sports** (soccer, basketball, fitness, etc.).  
+- User selects **skill level** (beginner, intermediate, advanced).  
+- After completion, account is created.  
+
+---
+
+## 7.3 AI Posture Correction Flow
+![AI Posture Correction Flow](./docs/images/workflow3-aipose.png)
+
+- User selects a sport and starts real-time video analysis.  
+- Camera captures posture and AI model provides feedback.  
+- Feedback is given in both **visual indicator (accuracy %)** and **text instructions**.  
+- User can reset or stop analysis anytime.  
+
+---
+
+## 7.4 Training Plan Flow
+![Training Plan Flow](./docs/images/workflow4-plan.png)
+
+- User views **monthly calendar** with training schedule.  
+- User can **create new plan** by selecting available days and times.  
+- Progress bar shows completion rate (e.g., “68% of this month’s plan achieved”).  
+- Plans can be updated (change date/time) or deleted.  
+
+---
+
+## 7.5 My Page Flow (Not yet)
+![My Page Flow](./docs/images/Mypage1.png)
+
+---
+
+## 7.6 Shop Flow (Not yet)
+![Shop Flow](./docs/images/Shop1-main.png)
+
+---
