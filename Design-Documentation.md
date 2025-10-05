@@ -18,6 +18,7 @@
 |-------|----|-----------|
 |Rev.1.0|2025-09-29|Initial Version| 
 |Rev.1.1|2025-10-04|Initial contents applied|
+|Rev.1.2|2025-10-05|Supplementary contents applied|
 
 # 2. System Design
 
