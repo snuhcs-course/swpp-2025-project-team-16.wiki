@@ -26,8 +26,73 @@ Sportify leverages smartphone cameras and AI models to provide real-time posture
 * Individuals seeking motivation and personalized support to sustain consistent exercise habits.
 # 4. Competitive Landscape
 (Upcoming)
+
 # 5. Functional Requirements
-(Upcoming)
+
+Functional requirements specify the mandatory features the application must include. They are described through **user stories** with acceptance criteria.  
+
+## 5.1 User Stories
+
+### User Story 1
+**As a first-time app user,** I can register in the app by selecting the sports I am interested in, my level of interest in those sports (e.g., beginner, advanced), and by providing personal information such as name, ID, and password, **so that I can create my own account.**
+
+*Acceptance Criteria:*  
+- **Given** I open the app for the first time,  
+- **When** I provide my personal information and select my sports preferences,  
+- **Then** a new account should be created and saved in the system.  
+
+---
+
+### User Story 2
+**As a logged-in user,** I can 1) authenticate against my profile, 2) view my current sport level, and 3) view my personal workout schedule that I have set, **so that I can keep track of my training progress.**
+
+*Acceptance Criteria:*  
+- **Given** I log into my profile,  
+- **When** I access the “My Profile” page,  
+- **Then** I should see my current sport level and my saved workout schedule.  
+
+---
+
+### User Story 3
+**As a sports lover,** I can correct my posture while following the workout schedule provided by the app with just one image upload, **so that I prevent injuries and promote proper muscle growth.**
+
+*Acceptance Criteria:*  
+- **Given** I upload an exercise image,  
+- **When** the AI analyzes my posture,  
+- **Then** I should receive feedback on posture corrections and recommendations.  
+
+---
+
+### User Story 4
+**As a registered app user,** I can make my own exercise schedule using AI to generate a person-optimized plan, **so that I improve sports level and exercise with this schedule.**
+
+*Acceptance Criteria:*  
+- **Given** I request a training plan,  
+- **When** I provide my sport level and goals,  
+- **Then** the AI should generate a personalized schedule.  
+
+---
+
+### User Story 5
+**As a logged-in user,** I can sync my exercise schedule with my calendar, **so that it can give alarms and help me manage my time with exercise.**
+
+*Acceptance Criteria:*  
+- **Given** I have a workout schedule,  
+- **When** I enable sync with my calendar,  
+- **Then** I should receive reminders/alarms before each scheduled workout.  
+
+---
+
+### User Story 6
+**As a novice of sports,** I can identify which equipment I need for my course level, **so that I can avoid problems by preparing proper equipment information.**
+
+*Acceptance Criteria:*  
+- **Given** I select a course or workout plan,  
+- **When** I check the equipment list,  
+- **Then** the app should display all required items for my level.  
+
+---
+
 # 6. Non-Functional Requirements
 (Upcoming)
 # 7. User Interface Requirements
