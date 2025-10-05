@@ -92,8 +92,16 @@ Functional requirements specify the mandatory features the application must incl
 - **Then** the app should display all required items for my level.  
 
 ---
-
 # 6. Non-Functional Requirements
-(Upcoming)
+
+Non-functional requirements describe how the application should perform, focusing on usability and reliability rather than specific features.  
+
+- **Performance / Latency**: The system should provide posture correction feedback within 1–2 seconds after an image is uploaded.  
+- **Scalability**: The service should support at least several thousand concurrent users without performance degradation.  
+- **Security & Privacy**: All personal data (ID, password, workout history) must be stored securely and encrypted. User data should not be shared with third parties without explicit consent.  
+- **Availability**: The application should be available 24/7 with minimal downtime.  
+- **Usability**: The interface should be intuitive and easy to navigate for users of all ages, with clear guidance for first-time users.  
+- **Compatibility**: The app should work on modern Android devices (Samsung Galaxy Note 20 and above), with optional integration to wearables (e.g., Galaxy Watch).  
+
 # 7. User Interface Requirements
 (Upcoming)
