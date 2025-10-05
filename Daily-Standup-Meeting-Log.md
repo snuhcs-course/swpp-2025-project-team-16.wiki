@@ -1,7 +1,3 @@
-# Daily Standup Meeting Log
-
----
-
 ## Date: 2025-09-22 (09:00 - 09:10)
 ### 👤 이선재 (PM)
 - ✅ Yesterday: Final Project Proposal (P1) 검토 완료
