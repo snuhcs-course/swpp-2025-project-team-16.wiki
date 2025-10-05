@@ -87,7 +87,6 @@ android-studio-app/
 
 ```
 
-```
             +-------------------+
             |   LoginActivity    |
             +-------------------+
@@ -96,7 +95,6 @@ android-studio-app/
             +-------------------+
                       |
                       v
-```
 
 +------------------------------------------+
 |           Login Fragments                |
@@ -108,7 +106,6 @@ android-studio-app/
 | SignupStep3Fragment (level)              |
 +------------------------------------------+
 
-```
             +-------------------+
             |   MainActivity     |
             +-------------------+
@@ -118,7 +115,6 @@ android-studio-app/
 ------------------------------------------------------
 |           |              |             |           |
 v           v              v             v           v
-```
 
 SportsFragment AiCoachFragment TrainingFragment ShoppingFragment UserFragment
 
