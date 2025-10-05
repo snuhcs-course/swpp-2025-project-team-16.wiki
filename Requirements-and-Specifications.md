@@ -151,7 +151,7 @@ Each screen shows the user inputs, allowed interactions, and transitions to the 
 ---
 
 ## 7.5 My Page Flow (Not yet)
-![My Page Flow](./docs/images/Mypage1.png)
+![My Page Flow](docs/images/Mypage1.png)
 
 ---
 
