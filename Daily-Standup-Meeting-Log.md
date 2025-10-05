@@ -1,85 +1,118 @@
 ## Date: 2025-09-19 (Final Proposal 완료)
-### 👤 이선재 (PM)
-- ✅ Yesterday: Final Project Proposal (P1) 제출
-- 🔧 Today: 팀 repo 초기 세팅 확인
+### 👤 이선재 (PM & General)
+- ✅ Yesterday: Final Project Proposal (P1) 초안 정리 및 제출 준비
+- 🔧 Today: Github repo 초기 세팅 및 branch 구조 논의
 - ⚠️ Blockers: 없음
 
 ---
 
 ## Date: 2025-09-21 (UI draft 관련 작업 완료)
-### 👤 엄준호
-- ✅ Yesterday: Equipment Recommendation UI draft (P2) 완성
-- 🔧 Today: Dataset 검색 및 모델 후보 조사
+### 👤 엄준호 (Training Plan)
+- ✅ Yesterday: Training Schedule UI draft (P4) 초안 작성
+- 🔧 Today: Training Plan 생성 기능 설계 논의
 - ⚠️ Blockers: 없음
 
-### 👤 임종빈
-- ✅ Yesterday: Training Schedule UI draft (P4) 초안 작성
-- 🔧 Today: Pose Estimation 모델 조사 시작
-- ⚠️ Blockers: Mediapipe 문서 이해 필요
+### 👤 이선재 (PM & General)
+- ✅ Yesterday: Equipment Recommendation UI draft (P2) 서포트
+- 🔧 Today: Repo 관리 및 UI draft 보완
+- ⚠️ Blockers: 없음
 
 ---
 
-## Date: 2025-09-25 (Dataset, Model search / Pose Estimation)
-### 👤 엄준호
-- ✅ Yesterday: Dataset 수집 및 Model search (P3)
-- 🔧 Today: UI integration 준비
-- ⚠️ Blockers: 일부 dataset 접근 권한 제한
-
-### 👤 임종빈
+## Date: 2025-09-25 (Dataset / Pose Estimation / Training Plan)
+### 👤 임종빈 (AI)
 - ✅ Yesterday: Pose Estimation 모델 selection (P5)
-- 🔧 Today: MediaPipe 예제 실행
+- 🔧 Today: MediaPipe 예제 실행 및 테스트
 - ⚠️ Blockers: GPU 환경 세팅 필요
+
+### 👤 엄준호 (Training Plan)
+- ✅ Yesterday: Training schedule generation 논의
+- 🔧 Today: Training plan 기능 설계 문서화
+- ⚠️ Blockers: 없음
+
+### 👤 이선재 (PM & General)
+- ✅ Yesterday: 여러 branch 세팅 (schedule, pose 등)
+- 🔧 Today: UI/branch 충돌 관리
+- ⚠️ Blockers: merge conflict 조율
 
 ---
 
 ## Date: 2025-09-29 (UI Frontend / Weekly Meeting)
-### 👤 이선재 (PM)
+### 👤 이선재 (PM & General)
 - ✅ Yesterday: Iteration 1 weekly meeting 진행
-- 🔧 Today: Github branch 관리
+- 🔧 Today: UI flow 보완 및 commit 정리
 - ⚠️ Blockers: 없음
 
-### 👤 엄준호
-- ✅ Yesterday: UI Frontend Implementation 시작 (P8)
-- 🔧 Today: Training Plan UI 수정
+### 👤 엄준호 (Training Plan)
+- ✅ Yesterday: Training Plan 캘린더 UI 작업
+- 🔧 Today: 계획 생성/수정 다이얼로그 기능 초안
 - ⚠️ Blockers: 없음
 
-### 👤 임종빈
-- ✅ Yesterday: UI Implementation Modification (P8)
-- 🔧 Today: 로그인 페이지 디자인 (P7)
-- ⚠️ Blockers: 없음
+### 👤 임종빈 (AI)
+- ✅ Yesterday: UI integration 시작
+- 🔧 Today: Pose feedback 시스템 구조 설계
+- ⚠️ Blockers: Mediapipe 일부 라이브러리 버전 충돌
 
 ---
 
 ## Date: 2025-10-01 (Working demo 준비)
-### 👤 이선재 (PM)
-- ✅ Yesterday: Iteration 1 demo 준비
-- 🔧 Today: 테스트 케이스 문서 정리
+### 👤 이선재 (PM & General)
+- ✅ Yesterday: Demo 준비 및 코드 통합
+- 🔧 Today: 테스트 케이스 작성 및 발표자료 준비
 - ⚠️ Blockers: 없음
 
-### 👤 엄준호
-- ✅ Yesterday: Shopping Mall API 연결 시도 (P5)
-- 🔧 Today: 데이터 전처리 테스트 (P6)
+### 👤 최민서 (Shopping)
+- ✅ Yesterday: Shopping Mall API 연결 실험
+- 🔧 Today: 제품 데이터 fetch 테스트
 - ⚠️ Blockers: Amazon API Key 문제
 
-### 👤 임종빈
-- ✅ Yesterday: UI 최종 마무리
+### 👤 임종빈 (AI)
+- ✅ Yesterday: Posture UI 최종 수정
 - 🔧 Today: Demo 빌드 준비
 - ⚠️ Blockers: 없음
 
 ---
 
 ## Date: 2025-10-03 (Iteration 1 마무리)
-### 👤 이선재 (PM)
-- ✅ Yesterday: Iteration 1 최종 리뷰
-- 🔧 Today: Testing plan outline
+### 👤 이선재 (PM & General)
+- ✅ Yesterday: Iteration 1 최종 리뷰 및 Repo 정리
+- 🔧 Today: Testing plan outline 초안
 - ⚠️ Blockers: 없음
 
-### 👤 엄준호
-- ✅ Yesterday: Shopping API 연동 테스트 완료
+### 👤 엄준호 (Training Plan)
+- ✅ Yesterday: Training Plan 완성도 점검
+- 🔧 Today: 계획 수정 기능 보강
+- ⚠️ Blockers: 없음
+
+### 👤 최민서 (Shopping)
+- ✅ Yesterday: Shopping API 연동 및 UI 초안
 - 🔧 Today: Demo 발표 준비
 - ⚠️ Blockers: 없음
 
-### 👤 최민서
-- ✅ Yesterday: Github 문서 업데이트
-- 🔧 Today: 팀 회의 참여
+### 👤 임종빈 (AI)
+- ✅ Yesterday: AI Posture demo 코드 안정화
+- 🔧 Today: Demo 발표 준비
 - ⚠️ Blockers: 없음
+
+---
+
+## Date: 2025-10-05 (Today’s work)
+### 👤 이선재 (PM & General)
+- ✅ Yesterday: Iteration documentation 및 Wiki 구조 작성  
+- 🔧 Today: Design Documentation guideline 반영, Wireframe 정리 및 System Design 초안 작성  
+- ⚠️ Blockers: 없음
+
+### 👤 임종빈 (AI)
+- ✅ Yesterday: AI posture demo test  
+- 🔧 Today: Demo 영상 촬영 및 편집  
+- ⚠️ Blockers: 영상 편집 툴 환경 세팅 문제 약간 있었음  
+
+### 👤 엄준호 (Training Plan)
+- ✅ Yesterday: Training Plan 기능 리뷰  
+- 🔧 Today: 참여 없음 (주요 task 완료 상태)  
+- ⚠️ Blockers: 없음  
+
+### 👤 최민서 (Shopping)
+- ✅ Yesterday: Shopping API fetch test  
+- 🔧 Today: 참여 없음 (API key 문제 미해결 상태)  
+- ⚠️ Blockers: Amazon API Key 이슈
