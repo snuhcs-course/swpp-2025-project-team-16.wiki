@@ -2,6 +2,7 @@
 ## 2025.10.06
 
 ### Proposal
+1️⃣ Build / Setup Proposal  
 
 **Context:**  
 Initial setup issues encountered due to Gradle/AGP/Kotlin version mismatch and non-ASCII project path.
@@ -38,3 +39,9 @@ plugins {
 **Reason:** To avoid plugin incompatibilities and path issues on Windows.  
 **Note:** This is a proposal; please review before applying.
 
+2️⃣ UI Issues / Suggestions  
+
+- Incorrect logo displayed. `Spotify -> Sportify`
+- Cards do not expand properly on tablets. Adjust card layout to be responsive for tablet screens.
+<img width="400" alt="start_screen_2025-10-06" src="https://github.com/user-attachments/assets/ce932b8a-fbb6-420a-ba9f-e15776855d62"/>
+<img height="400" alt="equipment_card_display_2025-10-06" src="https://github.com/user-attachments/assets/e78a3075-850a-456a-b8b1-f4dd710c1799"/>
