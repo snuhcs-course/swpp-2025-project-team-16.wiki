@@ -139,3 +139,5 @@
 - ✅ Yesterday: 상품 정보 json에서 벡터화 및 추천 로직 계획  
 - 🔧 Today: SentenceTransformer 활용 로직 구체화  
 - ⚠️ Blockers: 쇼핑몰 API는 사업자 등록 문제
+
+---
