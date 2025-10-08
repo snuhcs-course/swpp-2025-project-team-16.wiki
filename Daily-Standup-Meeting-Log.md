@@ -116,3 +116,26 @@
 - ✅ Yesterday: Shopping API fetch test  
 - 🔧 Today: 참여 없음 (API key 문제 미해결 상태)  
 - ⚠️ Blockers: Amazon API Key 이슈
+
+---
+
+## Date: 2025-10-08 (Connection to UI)
+### 👤 이선재 (UI & DB)
+- ✅ Yesterday: DB 관리 계획  
+- 🔧 Today: SQL로 DB 작업  
+- ⚠️ Blockers: 없음
+
+### 👤 임종빈 (AI)
+- ✅ Yesterday: UI에 pose model 통합  
+- 🔧 Today: 앱에서 pose model 구현 진행  
+- ⚠️ Blockers: 없음
+
+### 👤 엄준호 (Training Plan)
+- ✅ Yesterday: 스케쥴 관리 및 저장 계획  
+- 🔧 Today: Plan을 짜고 DB에 저장하는 코드를 구현  
+- ⚠️ Blockers: 없음
+
+### 👤 최민서 (PM & Shopping)
+- ✅ Yesterday: 상품 정보 json에서 벡터화 및 추천 로직 계획  
+- 🔧 Today: SentenceTransformer 활용 로직 구체화  
+- ⚠️ Blockers: 쇼핑몰 API는 사업자 등록 문제
