@@ -141,3 +141,26 @@
 - ⚠️ Blockers: 쇼핑몰 API는 사업자 등록 문제
 
 ---
+
+## Date: 2025-10-13 (13:30 - 13:40)
+### 👤 이선재 (UI & DB)
+- ✅ Yesterday: 없음  
+- 🔧 Today: User 관련 작업 진행  
+- ⚠️ Blockers: 없음
+
+### 👤 임종빈 (Pose)
+- ✅ Yesterday: pose model은 on-device로 구현 결정(not GPU)  
+- 🔧 Today: 개수 세기 구현  
+- ⚠️ Blockers: 없음
+
+### 👤 엄준호 (Training Plan)
+- ✅ Yesterday: schedule 생성 및 수정  
+- 🔧 Today: schedule을 db에 저장  
+- ⚠️ Blockers: 없음
+
+### 👤 최민서 (PM & Shopping)
+- ✅ Yesterday: 없음 
+- 🔧 Today: demo feature 확인
+- ⚠️ Blockers: 없음
+
+---
