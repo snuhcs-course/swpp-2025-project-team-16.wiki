@@ -18,11 +18,63 @@
 |Rev.1.1|2025-10-04|Initial contents applied|
 |Rev.1.2|2025-10-05|Supplementary contents applied|
 |Rev.1.3|2025-10-17|Class diagram updated|
+|Rev.2.1|2025-10-17|System architecture initialize|
 
 # 2. System Design
 
 ## 2.1 System Architecture
 
+### Overview
+
+The system consists of a **Django-based REST API server**, a **MySQL database**, and an **Android application (client)**, forming a local backend–frontend architecture.  
+All backend logic runs on a **local GPU server**, where both the Django server and MySQL instance are executed concurrently.  
+Core business logic — including **user authentication, data management, and LLM integration** — is processed on the server, while the Android client communicates via RESTful APIs.
+
+![System Diagram](docs/system_architecture.png)
+
+### System Components
+
+| Component | Technology Stack | Role |
+|------------|------------------|------|
+| **Backend Server** | Django (Python) | Provides REST APIs and handles business logic |
+| **Database** | MySQL | Stores user information and service data |
+| **Client Application** | Android (Kotlin) | Manages user interface and client-side logic |
+| **LLM API Integration** | OpenAI / Other APIs | Provides AI-generated exercise equipment recommendations and shopping tab content |
+| **Pose Estimation Module** | On-device ML Model (MediaPipe, MoveNet, etc.) | Performs real-time posture recognition on the client device (no GPU required) |
+
+---
+
+### System Flow
+
+####  User Authentication and Data Management
+- The Android app sends signup and login requests to the Django REST API.  
+- The Django server validates and stores user data in the MySQL database.  
+- Session management is handled through token-based authentication (e.g., JWT).  
+
+####  Pose Estimation (On-device)
+- Real-time pose estimation is performed locally on the Android device using **on-device ML models** such as MediaPipe or MoveNet.  
+- Pose data is processed within the app, and only summarized results (e.g., exercise records) are transmitted to the server.  
+
+####  Equipment Recommendation and Shopping Features
+- When the user accesses the “Equipment Recommendation” tab, the Django server sends a query to an **LLM API (e.g., OpenAI)**.  
+- The LLM returns recommended fitness equipment and shopping information based on user goals and activity history.  
+- The Django server reformats the LLM’s response into JSON and delivers it to the Android client.  
+- The Android app dynamically generates the UI based on the received data.  
+
+####  Data Storage and Retrieval
+- All user profiles, workout logs, and recommendation histories are stored in the **MySQL database**.  
+- Django ORM handles CRUD (Create, Read, Update, Delete) operations.  
+
+
+### Deployment & Environment
+
+| Item | Description |
+|------|--------------|
+| **Server Environment** | Local GPU server (Linux, SSH accessible) |
+| **Execution Method** | `python manage.py runserver 0.0.0.0:8000` (local deployment) |
+| **Database** | Local MySQL instance running on the same server |
+| **Model Inference** | On-device (Android), no GPU usage |
+| **LLM Communication** | API key–authenticated REST requests handled by the Django server |
 
 ---
 
