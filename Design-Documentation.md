@@ -17,10 +17,19 @@
 |Rev.1.0|2025-09-29|Initial Version| 
 |Rev.1.1|2025-10-04|Initial contents applied|
 |Rev.1.2|2025-10-05|Supplementary contents applied|
+|Rev.1.3|2025-10-17|Class diagram updated|
 
 # 2. System Design
 
 ## 2.1 System Architecture
+
+
+---
+
+## 2.2 Class Diagrams
+
+### UI Flow & Classes
+
 
 The system follows an **MVVM architecture** on Android.  
 It is composed of three main layers: **UI (Activity/Fragment)**, **ViewModel**, and **Model**.  
@@ -79,12 +88,6 @@ android-studio-app/
 
 ```
 
----
-
-## 2.2 Class Diagrams
-
-### UI Flow & Classes
-
 ```
 
             +-------------------+
@@ -129,6 +132,7 @@ SportsFragment AiCoachFragment TrainingFragment ShoppingFragment UserFragment
 ---
 
 ## 2.3 Implementation Details
+### 2.3.1. Fontend
 
 - **UI Layer**  
   - `LoginActivity` and `MainActivity` control navigation.  
@@ -150,6 +154,11 @@ SportsFragment AiCoachFragment TrainingFragment ShoppingFragment UserFragment
   - `Sport(id, name, level, progress)`  
   - `TrainingPlan(id, userId, date, exercises)`  
   - `ShoppingItem(id, name, category, price, link)`
+
+
+### 2.3.2. Backend
+
+### 2.3.3 **API Endpoints**
 
 ---
 
