@@ -28,7 +28,7 @@
 
 The system consists of a **Django-based REST API server**, a **MySQL database**, and an **Android application (client)**, forming a local backend–frontend architecture. All backend logic runs on a **local GPU server**, where both the Django server and MySQL instance are executed concurrently.  Core business logic — including **user authentication, data management, and LLM integration** — is processed on the server, while the Android client communicates via RESTful APIs.
 
-![System Diagram](images/system_arch.png)
+![System Diagram](images/System.png)
 
 ### System Components
 
