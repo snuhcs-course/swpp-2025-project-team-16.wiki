@@ -123,7 +123,7 @@ Each screen shows the user inputs, allowed interactions, and transitions to the 
 ---
 
 ## 7.1 Login Flow
-![Login Flow](https://github.com/snuhcs-course/swpp-2025-project-team-16/blob/iteration-1-demo/docs/images/workflow1.png)
+![Login Flow](images/workflow1.png)
 
 - User enters email address → proceed to either sign up or password login.  
 - If registered → password screen → login success.  
@@ -132,7 +132,7 @@ Each screen shows the user inputs, allowed interactions, and transitions to the 
 ---
 
 ## 7.2 Sign-up Flow
-![Sign-up Flow](https://github.com/snuhcs-course/swpp-2025-project-team-16/blob/iteration-1-demo/docs/images/workflow2-signup.png)
+![Sign-up Flow](images/workflow2-signup.png)
 
 - New users provide **name, email, password, password confirmation**.  
 - System validates inputs (e.g., mismatched passwords → error message).  
@@ -143,7 +143,7 @@ Each screen shows the user inputs, allowed interactions, and transitions to the 
 ---
 
 ## 7.3 AI Posture Correction Flow
-![AI Posture Correction Flow](https://github.com/snuhcs-course/swpp-2025-project-team-16/blob/iteration-1-demo/docs/images/workflow3-aipose.png)
+![AI Posture Correction Flow](images/workflow3-aipose.png)
 
 - User selects a sport and starts real-time video analysis.  
 - Camera captures posture and AI model provides feedback.  
@@ -153,7 +153,7 @@ Each screen shows the user inputs, allowed interactions, and transitions to the 
 ---
 
 ## 7.4 Training Plan Flow
-![Training Plan Flow](https://github.com/snuhcs-course/swpp-2025-project-team-16/blob/iteration-1-demo/docs/images/workflow4-plan.png)
+![Training Plan Flow](images/workflow4-plan.png)
 
 - User views **monthly calendar** with training schedule.  
 - User can **create new plan** by selecting available days and times.  
@@ -168,6 +168,6 @@ Each screen shows the user inputs, allowed interactions, and transitions to the 
 ---
 
 ## 7.6 Shop Flow (Not yet)
-![Shop Flow](https://github.com/snuhcs-course/swpp-2025-project-team-16/blob/iteration-1-demo/docs/images/Shop1-main.png)
+![Shop Flow](images/Shop1-main.png)
 
 ---
