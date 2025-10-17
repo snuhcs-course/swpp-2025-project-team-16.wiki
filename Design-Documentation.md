@@ -212,6 +212,8 @@ SportsFragment AiCoachFragment TrainingFragment ShoppingFragment UserFragment
 
 ### 2.3.3 **API Endpoints**
 
+### 2.3.4 DB
+
 ---
 
 # 3. Testing plan
