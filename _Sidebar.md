@@ -1,1 +1,0 @@
-# Weekly Meeting(10.13)
