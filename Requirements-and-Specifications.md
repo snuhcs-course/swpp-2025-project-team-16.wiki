@@ -163,7 +163,7 @@ Each screen shows the user inputs, allowed interactions, and transitions to the 
 ---
 
 ## 7.5 My Page Flow (Not yet)
-![My Page Flow](https://github.com/snuhcs-course/swpp-2025-project-team-16/blob/iteration-1-demo/docs/images/Mypage1.png)
+![My Page Flow](images/Mypage1.png)
 
 ---
 
