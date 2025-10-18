@@ -50,8 +50,13 @@ The system consists of a **Django-based REST API server**, a **MySQL database**,
 - Session management is handled through token-based authentication (e.g., JWT).  
 
 ####  Pose Estimation (On-device)
-- Real-time pose estimation is performed locally on the Android device using **on-device ML models** such as MediaPipe or MoveNet.  
-- Pose data is processed within the app, and only summarized results (e.g., exercise records) are transmitted to the server.  
+- Real-time pose estimation is handled entirely on the Android client using MediaPipe PoseLandmarker.
+- Each camera frame is processed through PoseLandmarkerHelper, returning 33 body landmarks (x, y, z).
+- AiCoachFragment smooths these landmarks (smoothPose()) and forwards them to the active BaseCounter.
+- Depending on the exercise type (PlankTimer, PushUpCounter, SitUpCounter, SquatCounter),
+the counter’s state machine tracks repetitions or posture-hold duration.
+- 2D keypoints are rendered via OverlayView, and 3D visualization uses Pose3DView.
+
 
 ####  Equipment Recommendation and Shopping Features
 - When the user accesses the “Equipment Recommendation” tab, the Django server sends a query to an **LLM API (e.g., OpenAI)**.  
