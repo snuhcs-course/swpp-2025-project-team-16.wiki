@@ -19,6 +19,7 @@
 |Rev.1.2|2025-10-05|Supplementary contents applied|
 |Rev.1.3|2025-10-17|Class diagram updated|
 |Rev.2.0|2025-10-17|System architecture initialize|
+|Rev.2.1|2025-10-19|System architecture modified|
 
 # 2. System Design
 
@@ -49,6 +50,11 @@ The system consists of a **Django-based REST API server**, a **MySQL database**,
 - The Django server validates and stores user data in the MySQL database.  
 - Session management is handled through token-based authentication (e.g., JWT).  
 
+#### Private Schedule Management and Making GuideLine with AI
+- The Android app sends making,deleting,fetching training schedule request to the Django REST API.
+- The Django server works with stored sports data in the MySQL database.
+- Further, for generating AI-based guideline, the Django server sends queries to an LLM API.
+
 ####  Pose Estimation (On-device)
 - Real-time pose estimation is handled entirely on the Android client using MediaPipe PoseLandmarker.
 - Each camera frame is processed through PoseLandmarkerHelper, returning 33 body landmarks (x, y, z).
@@ -56,7 +62,6 @@ The system consists of a **Django-based REST API server**, a **MySQL database**,
 - Depending on the exercise type (PlankTimer, PushUpCounter, SitUpCounter, SquatCounter),
 the counter’s state machine tracks repetitions or posture-hold duration.
 - 2D keypoints are rendered via OverlayView, and 3D visualization uses Pose3DView.
-
 
 ####  Equipment Recommendation and Shopping Features
 - When the user accesses the “Equipment Recommendation” tab, the Django server sends a query to an **LLM API (e.g., OpenAI)**.  
