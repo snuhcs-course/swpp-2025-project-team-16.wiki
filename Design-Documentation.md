@@ -20,6 +20,7 @@
 |Rev.1.3|2025-10-17|Class diagram updated|
 |Rev.2.0|2025-10-17|System architecture initialize|
 |Rev.2.1|2025-10-19|System architecture modified|
+|Rev.2.2|2025-10-19|System architecture detailed add|
 
 # 2. System Design
 
@@ -220,10 +221,75 @@ SportsFragment AiCoachFragment TrainingFragment ShoppingFragment UserFragment
 
 ### 2.3.2. Backend
 
+####Framework
+
+- Django (Python) + Django REST Framework
+- MySQL 8.0 as the relational database.
+- Authentication via JWT tokens.
+- Deployed on local GPU server accessible via SSH tunnel (port 2204).
+
+#### Architecture
+
+- accounts app handles authentication and user registration.
+- schedule app manages user-specific schedules, sessions, and sports.
+- Django ORM used for all data access; REST API endpoints return JSON responses.
+- PyJWT library provides secure, expiring tokens for authentication.
+
+<html><head></head><body>
+Module | Responsibility
+-- | --
+accounts/models.py | Defines Account model extending AbstractBaseUser
+accounts/views.py | Handles signup, login, and email verification APIs
+schedule/models.py | Defines Schedule, Session, Sport, and related status models
+schedule/views.py | Implements authenticated CRUD operations for user-specific schedules
+urls.py | Registers API routes under /api/accounts/ and /schedule/
+
+</body></html>
+
 ### 2.3.3 **API Endpoints**
 
-### 2.3.4 DB
+<html><head></head><body>
+Method | Endpoint | Description | Auth | Request Body | Response
+-- | -- | -- | -- | -- | --
+POST | /api/accounts/check_email/ | Check if an email exists | ❌ | { "email": "user@example.com" } | { "exists": true/false }
+POST | /api/accounts/signup/ | Register new user | ❌ | { "name": "...", "email": "...", "password": "..." } | { "message": "Signup success" }
+POST | /api/accounts/login/ | Login and receive JWT | ❌ | { "email": "...", "password": "..." } | { "token": "...", "name": "..." }
 
+</body></html>
+
+<html><head></head><body>
+Method | Endpoint | Description | Auth | Request Body | Response
+-- | -- | -- | -- | -- | --
+GET | /schedule/ | Fetch schedules of logged-in user | ✅ | – | [ { "id": 1, "name": "드라이버 연습", "date": "2025-10-18", ... } ]
+POST | /schedule/ | Create a new schedule | ✅ | { "sessionId": 3, "date": "2025-10-18", "startTime": "09:00:00", "endTime": "10:30:00" } | { "message": "Schedule created successfully" }
+DELETE | /schedule/?id=<schedule_id> | Delete a schedule | ✅ | – | { "message": "Schedule deleted successfully" }
+
+</body></html>
+
+### 2.3.4 DB
+<html><head></head><body>
+Table | Fields | Relationships
+-- | -- | --
+accounts | id, name, email, password, date_joined | N/A
+schedule_user | username, email, password | Legacy user table (deprecated)
+schedule_sport | id, name, description, total_sessions | Many-to-Many with User
+schedule_session | id, title, description, difficulty_level, length, sport_id | FK → schedule_sport
+schedule_schedule | id, user_id, session_id, date, start_time, end_time, is_finished | FK → accounts, schedule_session
+schedule_sportstatus | id, user_id, sport_id, proficiency_level, last_practiced | FK → accounts, schedule_sport
+
+</body></html>
+
+#### Entity Relationships
+
+- Account (1) — (N) Schedule
+- Sport (1) — (N) Session
+- User (N) — (M) Sport
+- Schedule (N) — (1) Session
+
+#### Migration Layer
+
+- Fully synchronized via makemigrations / migrate
+- All relations use explicit ForeignKey or ManyToManyField with clear related_name bindings.
 ---
 
 # 3. Testing plan
