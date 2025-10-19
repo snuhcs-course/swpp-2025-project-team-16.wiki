@@ -182,9 +182,9 @@ SportsFragment AiCoachFragment TrainingFragment ShoppingFragment UserFragment
 * ShoppingFragment : Amazon API integration, ShoppingAdapter
 * UserFragment : Profile, settings
 
-![AIpose_diagram](images/AIpose_diagram.png)
 
 ```
+![AIpose_diagram](images/AIpose_diagram.png)
 
 ---
 
