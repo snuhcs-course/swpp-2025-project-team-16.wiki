@@ -235,16 +235,14 @@ SportsFragment AiCoachFragment TrainingFragment ShoppingFragment UserFragment
 - Django ORM used for all data access; REST API endpoints return JSON responses.
 - PyJWT library provides secure, expiring tokens for authentication.
 
-<html><head></head><body>
-Module | Responsibility
--- | --
-accounts/models.py | Defines Account model extending AbstractBaseUser
-accounts/views.py | Handles signup, login, and email verification APIs
-schedule/models.py | Defines Schedule, Session, Sport, and related status models
-schedule/views.py | Implements authenticated CRUD operations for user-specific schedules
-urls.py | Registers API routes under /api/accounts/ and /schedule/
+|Module | Responsibility|
+|-- | --|
+|accounts/models.py | Defines Account model extending AbstractBaseUser|
+|accounts/views.py | Handles signup, login, and email verification APIs|
+|schedule/models.py | Defines Schedule, Session, Sport, and related status models|
+|schedule/views.py | Implements authenticated CRUD operations for user-specific schedules|
+|urls.py | Registers API routes under /api/accounts/ and /schedule/|
 
-</body></html>
 
 ### 2.3.3 **API Endpoints**
 
