@@ -248,36 +248,31 @@ urls.py | Registers API routes under /api/accounts/ and /schedule/
 
 ### 2.3.3 **API Endpoints**
 
-<html><head></head><body>
-Method | Endpoint | Description | Auth | Request Body | Response
--- | -- | -- | -- | -- | --
-POST | /api/accounts/check_email/ | Check if an email exists | ❌ | { "email": "user@example.com" } | { "exists": true/false }
-POST | /api/accounts/signup/ | Register new user | ❌ | { "name": "...", "email": "...", "password": "..." } | { "message": "Signup success" }
-POST | /api/accounts/login/ | Login and receive JWT | ❌ | { "email": "...", "password": "..." } | { "token": "...", "name": "..." }
+|Method | Endpoint | Description | Auth | Request Body | Response|
+|-- | -- | -- | -- | -- | --|
+|POST | /api/accounts/check_email/ | Check if an email exists | ❌ | { "email": "user@example.com" } | { "exists": true/false }|
+|POST | /api/accounts/signup/ | Register new user | ❌ | { "name": "...", "email": "...", "password": "..." } | { "message": "Signup success" }|
+|POST | /api/accounts/login/ | Login and receive JWT | ❌ | { "email": "...", "password": "..." } | { "token": "...", "name": "..." }|
+|GET | /schedule/ | Fetch schedules of logged-in user | ✅ | – | [ { "id": 1, "name": "드라이버 연습", "date": "2025-10-18", ... } ]|
+|POST | /schedule/ | Create a new schedule | ✅ | { "sessionId": 3, "date": "2025-10-18", "startTime": "09:00:00", "endTime": "10:30:00" } | { "message": "Schedule created successfully" }|
+|DELETE | /schedule/?id= | Delete a schedule | ✅ | – | { "message": "Schedule deleted successfully" }|
+|POST | /pose/upload/ | Upload raw landmark data from on-device model for optional logging or analysis | ✅ | { "userId": 3, "exerciseType": "pushup", "landmarks": [ { "x": 0.52, "y": 0.73, "z": -0.14 }, ... ] } | { "message": "Pose data received" }|
+|POST | /pose/evaluate/ | Evaluate correctness of a single frame or sequence (server-side optional) | ✅ | { "exerciseType": "squat", "landmarks": [ ... ], "frameIndex": 42 } | { "score": 0.92, "feedback": "Keep your back straight" }|
+|GET | /pose/models/ | Retrieve available on-device model metadata (version, size, keypoint schema) | ❌ | – | [ { "model": "PoseLandmarker", "version": "0.10.2", "keypoints": 33 } ]|
+|POST | /pose/session/ | Start or update a live pose estimation session (sync with training plan) | ✅ | { "sessionId": 12, "exerciseType": "plank", "status": "start" } | { "message": "Session started", "sessionId": 12 }|
+|POST | /pose/feedback/ | Send AI Coach feedback summary after session | ✅ | { "sessionId": 12, "avgScore": 0.88, "duration": 300, "reps": 20, "feedback": "Good form, slight hip drop" } | { "message": "Feedback saved" }|
 
-</body></html>
-
-<html><head></head><body>
-Method | Endpoint | Description | Auth | Request Body | Response
--- | -- | -- | -- | -- | --
-GET | /schedule/ | Fetch schedules of logged-in user | ✅ | – | [ { "id": 1, "name": "드라이버 연습", "date": "2025-10-18", ... } ]
-POST | /schedule/ | Create a new schedule | ✅ | { "sessionId": 3, "date": "2025-10-18", "startTime": "09:00:00", "endTime": "10:30:00" } | { "message": "Schedule created successfully" }
-DELETE | /schedule/?id=<schedule_id> | Delete a schedule | ✅ | – | { "message": "Schedule deleted successfully" }
-
-</body></html>
 
 ### 2.3.4 DB
-<html><head></head><body>
-Table | Fields | Relationships
--- | -- | --
-accounts | id, name, email, password, date_joined | N/A
-schedule_user | username, email, password | Legacy user table (deprecated)
-schedule_sport | id, name, description, total_sessions | Many-to-Many with User
-schedule_session | id, title, description, difficulty_level, length, sport_id | FK → schedule_sport
-schedule_schedule | id, user_id, session_id, date, start_time, end_time, is_finished | FK → accounts, schedule_session
-schedule_sportstatus | id, user_id, sport_id, proficiency_level, last_practiced | FK → accounts, schedule_sport
+|Table | Fields | Relationships|
+|-- | -- | -- |
+|accounts | id, name, email, password, date_joined | N/A|
+|schedule_user | username, email, password | Legacy user table (deprecated)|
+|schedule_sport | id, name, description, total_sessions | Many-to-Many with User|
+|schedule_session | id, title, description, difficulty_level, length, sport_id | FK → schedule_sport|
+|schedule_schedule | id, user_id, session_id, date, start_time, end_time, is_finished | FK → accounts, schedule_session|
+|schedule_sportstatus | id, user_id, sport_id, proficiency_level, last_practiced | FK → accounts, schedule_sport|
 
-</body></html>
 
 #### Entity Relationships
 
