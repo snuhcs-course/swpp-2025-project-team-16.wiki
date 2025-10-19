@@ -147,6 +147,44 @@ android-studio-app/
 |-- MediaPipe (real-time pose detection & analysis)
 |-- Amazon Shopping API (fetch shopping items / recommendations)
 
+
+[Server]
+
+├── accounts
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── migrations
+│   │   ├── __init__.py
+│   │   ├── 0001_initial.py
+│   │   └── 0002_account_groups_account_is_staff_account_is_superuser_and_more.py
+│   ├── models.py
+│   ├── serializers.py
+│   ├── tests.py
+│   ├── urls.py
+│   └── views.py
+├── manage.py
+├── README.md
+├── schedule
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── migrations
+│   │   ├── __init__.py
+│   │   ├── 0001_initial.py
+│   │   └── 0002_remove_schedule_userid_remove_sport_userid_and_more.py
+│   ├── models.py
+│   ├── serializers.py
+│   ├── tests.py
+│   ├── urls.py
+│   └── views.py
+└── sportify
+    ├── __init__.py
+    ├── asgi.py
+    ├── settings.py
+    ├── urls.py
+    └── wsgi.py
+
 ```
 
 ```
@@ -221,7 +259,7 @@ SportsFragment AiCoachFragment TrainingFragment ShoppingFragment UserFragment
 
 ### 2.3.2. Backend
 
-####Framework
+#### Framework
 
 - Django (Python) + Django REST Framework
 - MySQL 8.0 as the relational database.
@@ -245,7 +283,7 @@ SportsFragment AiCoachFragment TrainingFragment ShoppingFragment UserFragment
 
 
 ### 2.3.3 **API Endpoints**
-
+(pose part api is not yet implemented)
 |Method | Endpoint | Description | Auth | Request Body | Response|
 |-- | -- | -- | -- | -- | --|
 |POST | /api/accounts/check_email/ | Check if an email exists | ❌ | { "email": "user@example.com" } | { "exists": true/false }|
