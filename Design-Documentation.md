@@ -18,7 +18,7 @@
 |Rev.1.1|2025-10-04|Initial contents applied|
 |Rev.1.2|2025-10-05|Supplementary contents applied|
 |Rev.1.3|2025-10-17|Class diagram updated|
-|Rev.2.1|2025-10-17|System architecture initialize|
+|Rev.2.0|2025-10-17|System architecture initialize|
 
 # 2. System Design
 
