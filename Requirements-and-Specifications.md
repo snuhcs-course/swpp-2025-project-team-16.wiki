@@ -14,6 +14,7 @@
 |-------|----|-----------|
 |Rev.1.0|2025-09-29|Initial Version|
 |Rev.1.1|2025-10-04|Initial Contents applied|
+|Rev.2.0|2025-10-19|Backend|
 
 # 2. Project Abstract
 
@@ -114,6 +115,10 @@ Non-functional requirements describe how the application should perform, focusin
 - **Availability**: The application should be available 24/7 with minimal downtime.  
 - **Usability**: The interface should be intuitive and easy to navigate for users of all ages, with clear guidance for first-time users.  
 - **Compatibility**: The app should work on modern Android devices (Samsung Galaxy Note 20 and above), with optional integration to wearables (e.g., Galaxy Watch).  
+- **Environment**:
+  - Database: MySQL (hosted on a remote server)
+  - Server Environment: Python + Django + Django REST Framework
+  - External API: OpenAI API integration
 
 # 7. User Interface Requirements
 
