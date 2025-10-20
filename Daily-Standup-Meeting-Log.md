@@ -164,3 +164,27 @@
 - ⚠️ Blockers: 없음
 
 ---
+
+
+## Date: 2025-10-20 (13:30 - 13:40)
+### 👤 이선재 (UI & DB)
+- ✅ Yesterday: Account 관련 DB 구현 및 backend server 연결  
+- 🔧 Today: User에 관련된 DB 정리 및 다른 feature와 integration  
+- ⚠️ Blockers: 없음
+
+### 👤 임종빈 (Pose)
+- ✅ Yesterday: 3D KeyPoint들을 활용한 Pose Estimation Algorithm 개발
+- 🔧 Today: VLM을 이용한 피드백 요청 구현
+- ⚠️ Blockers: 없음
+
+### 👤 엄준호 (Training Plan)
+- ✅ Yesterday: schedule backend 서버 구현 및 UI 연결
+- 🔧 Today: 운동 세션 DB 관리 및 UI 구현
+- ⚠️ Blockers: 없음
+
+### 👤 최민서 (PM & Shopping)
+- ✅ Yesterday: shopping backend 서버 구현
+- 🔧 Today: json 응답으로 open API 연결 및 UI와 ShoppingDB 연결
+- ⚠️ Blockers: UI에서 usability가 부족해 테스트하기 어려움
+
+---
