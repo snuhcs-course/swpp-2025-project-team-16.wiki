@@ -6,173 +6,153 @@
 * [3. Customer](#3-customer)
 * [4. Competitive Landscape](#4-competitive-landscape)
 * [5. Functional Requirements](#5-functional-requirements)
-* [6. Non-Functional Requirements](#6-non-Functional-requirements)
+* [6. Non-Functional Requirements](#6-non-functional-requirements)
 * [7. User Interface Requirements](#7-user-interface-requirements)
+
 # 1. Document Revision History
 
 |Version|Date|Description|
 |-------|----|-----------|
 |Rev.1.0|2025-09-29|Initial Version|
 |Rev.1.1|2025-10-04|Initial Contents applied|
-|Rev.2.0|2025-10-19|Backend|
+|Rev.2.0|2025-10-19|Backend structure outlined|
+|Rev.3.0|2025-10-24|Focused on Correct Posture Counting & Coaching & Schedules Integration|
 
 # 2. Project Abstract
 
 An AI-powered virtual sports personal trainer (PT) application.  
-Sportify leverages smartphone cameras and AI models to provide real-time posture correction, personalized training plans, smart equipment recommendations, and a social sports-mate matching feature.
+Sportify leverages smartphone cameras and AI models to provide **real-time posture correction, accurate repetition counting, AI-driven coaching feedback, personalized training plans, and lightweight schedule management**.
+
+**Key differentiators:**
+- Real-time pose analysis with **correctness-based counting**  
+- AI coaching feedback using **OpenAI prompts**  
+- Automatic sync with workout schedule for **progress tracking**  
+- Minimal latency for **real-time experience** without extra sensors  
 
 # 3. Customer
-* Amateur athletes and sports enthusiasts who want structured training without hiring an expensive coach.
-* Beginners who want to learn sports safely with proper posture guidance.
-* Individuals seeking motivation and personalized support to sustain consistent exercise habits.
+* Amateur athletes and sports enthusiasts seeking safe, structured training without hiring a personal coach.  
+* Beginners learning sports safely with proper posture guidance.  
+* Users who want **real-time feedback and personalized AI coaching** to sustain consistent exercise habits.
 
 # 4. Competitive Landscape
 
 Market competitors include **Nike Training Club** and **Freeletics**.  
 These apps mainly provide workout videos and general training plans.  
 
-Sportify differentiates itself by providing **real-time AI posture correction** and **personalized, AI-driven training plans**.  
+Sportify differentiates itself by providing **real-time AI posture correction** and **personalized, AI-driven training plans**, focused on accuracy and immediate user feedback.
 
 | Feature                        | Nike Training Club | Freeletics | Sportify |
-|--------------------------------|--------------------|------------|----------|
-| Generic workout videos         | O                  | O          | X        |
-| Personalized AI training plan  | X                  | O          | O        |
-| Real-time posture correction   | X                  | X          | O        |
-| Smart equipment recommendations| X                  | X          | O        |
+|--------------------------------|------------------|------------|----------|
+| Generic workout videos          | O                | O          | X        |
+| Personalized AI training plan   | X                | O          | O        |
+| Real-time posture correction    | X                | X          | O        |
+| Accurate repetition counting    | X                | X          | O        |
+| AI feedback prompts             | X                | X          | O        |
+| Schedule integration            | X                | O          | O        |
 
 # 5. Functional Requirements
-
-Functional requirements specify the mandatory features the application must include. They are described through **user stories** with acceptance criteria.  
 
 ## 5.1 User Stories
 
 ### User Story 1
-**As a first-time app user,** I can register in the app by selecting the sports I am interested in, my level of interest in those sports (e.g., beginner, advanced), and by providing personal information such as name, ID, and password, **so that I can create my own account.**
+**As a first-time user,** I can register by selecting sports of interest and providing personal info, **so that I can create my account.**
 
 *Acceptance Criteria:*  
-- **Given** I open the app for the first time,  
-- **When** I provide my personal information and select my sports preferences,  
-- **Then** a new account should be created and saved in the system.  
+- Given I open the app for the first time  
+- When I provide personal info and sports preferences  
+- Then a new account is created and saved  
 
 ---
 
 ### User Story 2
-**As a logged-in user,** I can 1) authenticate against my profile, 2) view my current sport level, and 3) view my personal workout schedule that I have set, **so that I can keep track of my training progress.**
+**As a logged-in user,** I can authenticate and view my sport level and workout schedule, **so that I can track my progress.**
 
 *Acceptance Criteria:*  
-- **Given** I log into my profile,  
-- **When** I access the “My Profile” page,  
-- **Then** I should see my current sport level and my saved workout schedule.  
+- Given I log into my profile  
+- When I access “My Profile”  
+- Then I see current sport level and schedule  
 
 ---
 
 ### User Story 3
-**As a sports lover,** I can correct my posture while following the workout schedule provided by the app with just one image upload, **so that I prevent injuries and promote proper muscle growth.**
+**As a sports user,** I can start a real-time exercise session with camera input, **so that I receive accurate repetition counting and posture feedback.**
 
 *Acceptance Criteria:*  
-- **Given** I upload an exercise image,  
-- **When** the AI analyzes my posture,  
-- **Then** I should receive feedback on posture corrections and recommendations.  
+- Given I start a session  
+- When camera captures movements  
+- Then AI analyzes posture in real-time and only counts correct repetitions  
+- And prompts immediate corrective feedback using OpenAI API  
 
 ---
 
 ### User Story 4
-**As a registered app user,** I can make my own exercise schedule using AI to generate a person-optimized plan, **so that I improve sports level and exercise with this schedule.**
+**As a user,** I can generate a personalized exercise schedule based on AI evaluation, **so that my training is optimized.**
 
 *Acceptance Criteria:*  
-- **Given** I request a training plan,  
-- **When** I provide my sport level and goals,  
-- **Then** the AI should generate a personalized schedule.  
+- Given my current level and goals  
+- When I request a training plan  
+- Then AI generates a personalized schedule  
+- And the schedule is stored and editable  
 
 ---
 
 ### User Story 5
-**As a logged-in user,** I can sync my exercise schedule with my calendar, **so that it can give alarms and help me manage my time with exercise.**
+**As a user,** I can sync my exercise schedule with a calendar, **so that I receive reminders and manage my time efficiently.**
 
 *Acceptance Criteria:*  
-- **Given** I have a workout schedule,  
-- **When** I enable sync with my calendar,  
-- **Then** I should receive reminders/alarms before each scheduled workout.  
+- Given I have a workout schedule  
+- When sync is enabled  
+- Then alarms/reminders are generated before each session  
 
 ---
 
 ### User Story 6
-**As a novice of sports,** I can identify which equipment I need for my course level, **so that I can avoid problems by preparing proper equipment information.**
+**As a beginner,** I can view necessary equipment for each workout, **so that I prepare properly and avoid problems.**
 
 *Acceptance Criteria:*  
-- **Given** I select a course or workout plan,  
-- **When** I check the equipment list,  
-- **Then** the app should display all required items for my level.  
+- Given I select a workout  
+- When I check equipment list  
+- Then all required items for my level are displayed  
 
----
 # 6. Non-Functional Requirements
 
-Non-functional requirements describe how the application should perform, focusing on usability and reliability rather than specific features.  
-
-- **Performance / Latency**: The system should process real-time video input and provide posture correction feedback with minimal delay (e.g., within 1–2 seconds).  
-- **Scalability**: The service should support at least several thousand concurrent users without performance degradation.  
-- **Security & Privacy**: All personal data (ID, password, workout history) must be stored securely and encrypted. User data should not be shared with third parties without explicit consent.  
-- **Availability**: The application should be available 24/7 with minimal downtime.  
-- **Usability**: The interface should be intuitive and easy to navigate for users of all ages, with clear guidance for first-time users.  
-- **Compatibility**: The app should work on modern Android devices (Samsung Galaxy Note 20 and above), with optional integration to wearables (e.g., Galaxy Watch).  
-- **Environment**:
-  - Database: MySQL (hosted on a remote server)
-  - Server Environment: Python + Django + Django REST Framework
-  - External API: OpenAI API integration
+- **Performance / Latency:** Real-time video processing with posture correction feedback within 1–2 seconds  
+- **Scalability:** Support thousands of concurrent users  
+- **Security & Privacy:** JWT authentication, HTTPS, encrypted user data; OpenAI API key securely managed  
+- **Availability:** 24/7 uptime with minimal downtime  
+- **Usability:** Intuitive interface for first-time users  
+- **Compatibility:** Android devices (Android 12+) with optional wearable integration  
+- **Environment:**  
+  - Database: MySQL (remote server)  
+  - Server: Python + Django + Django REST Framework  
+  - External API: OpenAI API for real-time feedback  
 
 # 7. User Interface Requirements
 
-The following wireframes illustrate the main user flows of the Sportify application.  
-Each screen shows the user inputs, allowed interactions, and transitions to the next step.  
+## 7.1 Login / Sign-up Flow
+- Login via email & password  
+- Automatic login within session  
+- Sign-up requires name, email, password, sports, and skill level  
+- Validation for mismatched passwords / invalid inputs  
 
----
+## 7.2 AI Pose Analysis Flow
+- Start camera session → MediaPipe detects keypoints  
+- Correct posture increases repetition count  
+- Incorrect posture → feedback only, no counting  
+- OpenAI API provides textual coaching prompts in real-time  
 
-## 7.1 Login Flow
-![Login Flow](images/workflow1.png)
+## 7.3 Training Plan & Schedule Flow
+- View personal schedule (calendar)  
+- Create, update, delete exercise sessions  
+- AI-generated schedule automatically integrates past progress  
+- Sync to personal calendar for reminders  
 
-- User enters email address → proceed to either sign up or password login.  
-- If registered → password screen → login success.  
-- If not registered → move to sign-up flow.  
+## 7.4 Summary / Feedback
+- After each session: summary of repetitions, posture accuracy, AI feedback  
+- Progress visualized on profile page  
+- Optionally share results with friends or social network  
 
----
-
-## 7.2 Sign-up Flow
-![Sign-up Flow](images/workflow2-signup.png)
-
-- New users provide **name, email, password, password confirmation**.  
-- System validates inputs (e.g., mismatched passwords → error message).  
-- User selects **preferred sports** (soccer, basketball, fitness, etc.).  
-- User selects **skill level** (beginner, intermediate, advanced).  
-- After completion, account is created.  
-
----
-
-## 7.3 AI Posture Correction Flow
-![AI Posture Correction Flow](images/workflow3-aipose.png)
-
-- User selects a sport and starts real-time video analysis.  
-- Camera captures posture and AI model provides feedback.  
-- Feedback is given in both **visual indicator (accuracy %)** and **text instructions**.  
-- User can reset or stop analysis anytime.  
-
----
-
-## 7.4 Training Plan Flow
-![Training Plan Flow](images/workflow4-plan.png)
-
-- User views **monthly calendar** with training schedule.  
-- User can **create new plan** by selecting available days and times.  
-- Progress bar shows completion rate (e.g., “68% of this month’s plan achieved”).  
-- Plans can be updated (change date/time) or deleted.  
-
----
-
-## 7.5 My Page Flow (Not yet)
-![My Page Flow](images/Mypage1.png)
-
----
-
-## 7.6 Shop Flow (Not yet)
-![Shop Flow](images/Shop1-main.png)
-
----
+## 7.5 Profile & Stats
+- View username, avatar, current level, stats  
+- Edit profile info, skill level, or preferred sports  
+- See accumulated training data and historical AI feedback
