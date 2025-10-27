@@ -177,14 +177,34 @@
 - 🔧 Today: VLM을 이용한 피드백 요청 구현
 - ⚠️ Blockers: 없음
 
-### 👤 엄준호 (Training Plan)
+### 👤 엄준호 (PM & Training Plan)
 - ✅ Yesterday: schedule backend 서버 구현 및 UI 연결
 - 🔧 Today: 운동 세션 DB 관리 및 UI 구현
 - ⚠️ Blockers: 없음
 
-### 👤 최민서 (PM & Shopping)
+### 👤 최민서 (Shopping)
 - ✅ Yesterday: shopping backend 서버 구현
 - 🔧 Today: json 응답으로 open API 연결 및 UI와 ShoppingDB 연결
 - ⚠️ Blockers: UI에서 usability가 부족해 테스트하기 어려움
 
 ---
+## Date: 2025-10-27 (13:30 - 13:50)
+### 👤 이선재 (UI & DB)
+- ✅ Yesterday: 새로운 UI 구현 및 기존 컴포넌트와 연결
+- 🔧 Today: 연결 작업 마무리 후 Test Code 작성 예정 
+- ⚠️ Blockers: 없음
+
+### 👤 임종빈 (Pose)
+- ✅ Yesterday: GPU를 활용한 pose correction logic 수정
+- 🔧 Today: counting logic 수정 작업 후 Test code 작성 예정
+- ⚠️ Blockers: 없음
+
+### 👤 엄준호 (PM & Training Plan)
+- ✅ Yesterday: 중간 발표 자료 작성, req/spec 검토
+- 🔧 Today: schedule part 관련 UI 연결 후 Test code 작성 예정
+- ⚠️ Blockers: 시험이 코앞!
+
+### 👤 최민서 (Backend & pose)
+- ✅ Yesterday: backend api 명세 작성 및 req/spec 수정
+- 🔧 Today: Server part 관련 작업 후 Test code 작성 후, iter4부터는 pose에 합류 예정
+- ⚠️ Blockers: 시험이 코앞!
