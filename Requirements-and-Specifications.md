@@ -116,16 +116,23 @@ Sportify differentiates itself by providing **real-time AI posture correction** 
 
 # 6. Non-Functional Requirements
 
-- **Performance / Latency:** Real-time video processing with posture correction feedback within 1–2 seconds  
-- **Scalability:** Support thousands of concurrent users  
-- **Security & Privacy:** JWT authentication, HTTPS, encrypted user data; OpenAI API key securely managed  
-- **Availability:** 24/7 uptime with minimal downtime  
-- **Usability:** Intuitive interface for first-time users  
-- **Compatibility:** Android devices (Android 12+) with optional wearable integration  
-- **Environment:**  
-  - Database: MySQL (remote server)  
-  - Server: Python + Django + Django REST Framework  
-  - External API: OpenAI API for real-time feedback  
+- **Performance**:
+    - Real-time exercise counting prioritizes speed over absolute pose accuracy.
+    - Pose analysis may take up to 10 seconds per exercise but must provide accurate evaluation using AI/pose estimation models.
+- **Response Latency**: API responses for typical user actions (e.g., fetching schedules, submitting session data) should return within 500ms under normal load.
+- **Scalability**: The application should support up to 100,000 concurrent users performing workouts and generating feedback simultaneously.
+- **Reliability**: User data, including session history and progress metrics, must be persisted reliably with <1% data loss tolerance.
+- **Security**:
+    - All user login credentials must be securely hashed using a modern algorithm (e.g., bcrypt or Argon2).
+    - API communication will be encrypted with HTTPS/TLS in production.
+    - Exercise records and personal data are stored securely in the database.
+    - JWT authentication is used for secure management.
+    - OpenAI API keys are securely stored and managed; they are never exposed to clients.
+- **Usability**:
+    - The camera interface must be intuitive for first-time users to complete baseline exercises without guidance.
+    - System should provide meaningful feedback or error messages to guide users during failed actions (e.g., invalid login) and display contextual notifications such as welcome-back messages to enhance engagement.
+- **Availability**: The system should maintain >99% uptime, ensuring users can log workouts and receive feedback reliably.
+- **Interoperability**: API endpoints must adhere to RESTful standards, allowing easy integration with other services or front-end applications.
 
 # 7. User Interface Requirements
 
