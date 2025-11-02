@@ -52,67 +52,99 @@ Sportify differentiates itself by providing **real-time AI posture correction** 
 
 # 5. Functional Requirements
 
-## 5.1 User Stories
+## 5.1. User Stories
 
-### User Story 1
-**As a first-time user,** I can register by selecting sports of interest and providing personal info, **so that I can create my account.**
+### 1. Onboarding & Initial Reps (Baseline)
+As a fitness novice, I can perform an initial exercise attempt in front of my camera when I first open the app, so that my baseline ability is measured and stored, giving me an immediate sense of engagement and a reference for future progress.
 
 *Acceptance Criteria:*  
-- Given I open the app for the first time  
-- When I provide personal info and sports preferences  
-- Then a new account is created and saved  
+- Given I am an authenticated user,
+- When I perform my first squat attempt via the camera,
+- Then the on-device model (e.g., MediaPipe) counts my reps and shows the number in the UI,
+- And the app sends the session data to the server,
+- And the server stores `initial_reps` in the database as an immutable baseline,
+- And returns a confirmation of successful save for both session and baseline.
 
 ---
 
-### User Story 2
-**As a logged-in user,** I can authenticate and view my sport level and workout schedule, **so that I can track my progress.**
+### 2. Manual Schedule Creation
+As a user, I can manually create a workout schedule specifying date, time, activity, and target reps, so that I can structure my workouts according to my preferences.
 
 *Acceptance Criteria:*  
-- Given I log into my profile  
-- When I access “My Profile”  
-- Then I see current sport level and schedule  
+- Given I am an authenticated user,
+- When I POST `/schedules/` with date, time, activity, and reps_target,
+- Then the server should return 201 Created with the schedule details,
+- And the schedule should be retrievable with GET `/schedules/`.
+
 
 ---
 
-### User Story 3
-**As a sports user,** I can start a real-time exercise session with camera input, **so that I receive accurate repetition counting and posture feedback.**
+### 3. Auto-Generated Schedule (Guided for Novices)
+As a beginner, I can auto-generate a workout schedule based on my initial baseline and goals, so that I can follow a recommended plan without guessing how to structure exercises.
 
 *Acceptance Criteria:*  
-- Given I start a session  
-- When camera captures movements  
-- Then AI analyzes posture in real-time and only counts correct repetitions  
-- And prompts immediate corrective feedback using OpenAI API  
+- Given I have initial_reps recorded,
+- When I POST `/schedules/auto-generate/` with goal and days,
+- Then the server should return 201 Created with the computed schedule,
+- And each exercise should be tailored to my baseline.
 
 ---
 
-### User Story 4
-**As a user,** I can generate a personalized exercise schedule based on AI evaluation, **so that my training is optimized.**
+### 4. Session Tracking
+As a user, I can start a session linked to a schedule or stand-alone, so that all my exercises are tracked, even those outside predefined schedules.
 
 *Acceptance Criteria:*  
-- Given my current level and goals  
-- When I request a training plan  
-- Then AI generates a personalized schedule  
-- And the schedule is stored and editable  
+- Given I am an authenticated user,
+- When I POST `/sessions/` with `schedule_id` (optional),
+- Then a session record is created,
+- And I can PATCH `/sessions/<session_id>/` to end the session with `reps_count`,
+- And the session data is stored regardless of schedule linkage.
 
 ---
 
-### User Story 5
-**As a user,** I can sync my exercise schedule with a calendar, **so that I receive reminders and manage my time efficiently.**
+### 5. Feedback System
+As a user, I receive AI-generated feedback based on the sessions I completed, so that I am continuously motivated and aware of my progress.
 
 *Acceptance Criteria:*  
-- Given I have a workout schedule  
-- When sync is enabled  
-- Then alarms/reminders are generated before each session  
+- Given I completed a session linked to a schedule,
+- When the server processes the session,
+- Then a feedback entry is created for that schedule,
+- And GET `/feedbacks/<schedule_id>/` returns AI feedback including partial or full success recognition.
 
 ---
 
-### User Story 6
-**As a beginner,** I can view necessary equipment for each workout, **so that I prepare properly and avoid problems.**
+### 6. Pose Analysis
+As a user, I can upload exercise images for pose analysis, so that I get visual feedback about my form.
 
 *Acceptance Criteria:*  
-- Given I select a workout  
-- When I check equipment list  
-- Then all required items for my level are displayed  
+- Given I am a user (authenticated or not),
+- When I POST `/pose-analysis/upload/` with an image (and optional `session_id`),
+- Then the server returns a processing status immediately,
+- And when processing is complete, the server provides AI comments,
+- And I can GET `/pose-analysis/<pose_analysis_id>/` to retrieve the result.
+
+---
+
+### 7. Leaderboards & Motivation
+As a user, I can view my ranking and total exercise stats compared to others, so that I feel motivated to continue consistently.
+
+*Acceptance Criteria:*  
+- Given I am an authenticated user,
+- When I GET `/accounts/rankings/`,
+- Then the server returns a list of users sorted by level, total exercise time, and XP,
+- And my personal ranking is included if a valid token is provided.
+
+---
+
+### 8. Experience & Level Progression
+As a user, my experience points and level update based on completed schedules, so that I can see my growth and get feedback on achievements.
+
+*Acceptance Criteria:*  
+- Given I complete a schedule-linked session,
+- When reps_done are compared to reps_target,
+- Then XP is updated proportionally,
+- And level-up occurs if XP threshold is met,
+- And GET `/accounts/me/` reflects updated XP and level.
 
 # 6. Non-Functional Requirements
 
@@ -136,30 +168,30 @@ Sportify differentiates itself by providing **real-time AI posture correction** 
 
 # 7. User Interface Requirements
 
-## 7.1 Login / Sign-up Flow
+## 7.1. Login / Sign-up Flow
 - Login via email & password  
 - Automatic login within session  
 - Sign-up requires name, email, password, sports, and skill level  
 - Validation for mismatched passwords / invalid inputs  
 
-## 7.2 AI Pose Analysis Flow
+## 7.2. AI Pose Analysis Flow
 - Start camera session → MediaPipe detects keypoints  
 - Correct posture increases repetition count  
 - Incorrect posture → feedback only, no counting  
 - OpenAI API provides textual coaching prompts in real-time  
 
-## 7.3 Training Plan & Schedule Flow
+## 7.3. Training Plan & Schedule Flow
 - View personal schedule (calendar)  
 - Create, update, delete exercise sessions  
 - AI-generated schedule automatically integrates past progress  
 - Sync to personal calendar for reminders  
 
-## 7.4 Summary / Feedback
+## 7.4. Summary / Feedback
 - After each session: summary of repetitions, posture accuracy, AI feedback  
 - Progress visualized on profile page  
 - Optionally share results with friends or social network  
 
-## 7.5 Profile & Stats
+## 7.5. Profile & Stats
 - View username, avatar, current level, stats  
 - Edit profile info, skill level, or preferred sports  
 - See accumulated training data and historical AI feedback
