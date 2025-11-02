@@ -17,22 +17,22 @@
 |Rev.1.1|2025-10-04|Initial Contents applied|
 |Rev.2.0|2025-10-19|Backend structure outlined|
 |Rev.3.0|2025-10-24|Focused on Correct Posture Counting & Coaching & Schedules Integration|
+|Rev.3.1|2025-11-02|Game-like PT App|
 
 # 2. Project Abstract
 
-An AI-powered virtual sports personal trainer (PT) application.  
-Sportify leverages smartphone cameras and AI models to provide **real-time posture correction, accurate repetition counting, AI-driven coaching feedback, personalized training plans, and lightweight schedule management**.
-
-**Key differentiators:**
-- Real-time pose analysis with **correctness-based counting**  
-- AI coaching feedback using **OpenAI prompts**  
-- Automatic sync with workout schedule for **progress tracking**  
-- Minimal latency for **real-time experience** without extra sensors  
+This project is a gamified fitness application that harnesses users’ initial burst of enthusiasm—their “first three days” of motivation—to drive consistent exercise. On first use, users perform a baseline set of exercises, such as three squats, via an intuitive camera interface, establishing early commitment and a foundation for personalized workout plans. The system tracks progress with adaptive schedules, feedback, and motivational cues that reward effort and foster positive habits. Gamified elements like experience points, levels, and social rankings sustain engagement and provide a sense of achievement. By focusing on beginner-friendly exercises and interactive feedback, the application transforms early motivation into lasting exercise habits, keeping users active, confident, and consistently engaged.
 
 # 3. Customer
-* Amateur athletes and sports enthusiasts seeking safe, structured training without hiring a personal coach.  
-* Beginners learning sports safely with proper posture guidance.  
-* Users who want **real-time feedback and personalized AI coaching** to sustain consistent exercise habits.
+The primary target customers are novice exercisers—individuals who are new to regular physical activity and often struggle to maintain motivation beyond the first few days of exercise. These users may have tried traditional fitness apps or routines but tend to give up quickly due to lack of engagement, guidance, or immediate feedback.
+
+Specifically, the app focuses on users who:
+- Want a simple, beginner-friendly introduction to exercise without being overwhelmed by complex routines.
+- Benefit from real-time feedback and gamified rewards that track progress, celebrate achievements, and reinforce consistency.
+- Appreciate interactive, personalized experiences, such as auto-generated schedules based on initial performance or AI-driven feedback.
+- Are motivated by social comparison, rankings, and gamified progress but need encouragement rather than harsh judgement.
+
+In short, the app is designed for beginners seeking a supportive, engaging, and motivating fitness experience that leverages their initial enthusiasm to build long-term exercise habits. It turns common “first three days” motivational bursts into a structured path toward consistent physical activity.
 
 # 4. Competitive Landscape
 
