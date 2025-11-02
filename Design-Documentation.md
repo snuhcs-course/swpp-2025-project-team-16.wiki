@@ -21,6 +21,7 @@
 |Rev.2.0|2025-10-17|System architecture initialize|
 |Rev.2.1|2025-10-19|System architecture modified|
 |Rev.2.2|2025-10-19|System architecture detailed add|
+|Rev.2.3|2025-11-02|Testing Plan add|
 
 # 2. System Design
 
@@ -325,8 +326,15 @@ SportsFragment AiCoachFragment TrainingFragment ShoppingFragment UserFragment
 ---
 
 # 3. Testing plan
+our system follows MVVM architecture
+so we aim at testing coverage with Fragments(View), ViewModel in Android Studio
+and testing coverage with Model & API  in backend
+for unit test, each individual coders write test codes.
+only when testing coverage satisfied with criterion,  merge to dev branch.
+so Unit test will run before merging after PM approve.
+for Integration test, all participants write test code together.
+Before the iteration ends, Integration test will run and finally merge to main/demo branch.
 
-(Upcoming)
 ```
 
 ---
