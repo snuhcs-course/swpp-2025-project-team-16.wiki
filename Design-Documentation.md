@@ -4,9 +4,9 @@
 * [1. Document Revision History](#1-document-revision-history)
 
 * [2. System Design](#2-system-design)
-> * [2.1 System Architecture](#21-system-architecture) 
-> * [2.2 Class Diagrams](#22-class-diagrams) 
-> * [2.3 Implementation Details](#23-implementation-details)
+> * [2.1. System Architecture](#21-system-architecture) 
+> * [2.2. Class Diagrams](#22-class-diagrams) 
+> * [2.3. Implementation Details](#23-implementation-details)
 
 * [3. Testing plan](#3-testing-plan) (Upcoming)
 
@@ -24,7 +24,7 @@
 
 # 2. System Design
 
-## 2.1 System Architecture
+## 2.1. System Architecture
 
 ### Overview
 
@@ -87,7 +87,7 @@ the counter’s state machine tracks repetitions or posture-hold duration.
 
 ---
 
-## 2.2 Class Diagrams
+## 2.2. Class Diagrams
 
 ### UI Flow & Classes
 
@@ -232,8 +232,8 @@ SportsFragment AiCoachFragment TrainingFragment ShoppingFragment UserFragment
 
 ---
 
-## 2.3 Implementation Details
-### 2.3.1. Fontend
+## 2.3. Implementation Details
+### 2.3.1. Frontend
 
 - **UI Layer**  
   - `LoginActivity` and `MainActivity` control navigation.  
@@ -282,7 +282,7 @@ SportsFragment AiCoachFragment TrainingFragment ShoppingFragment UserFragment
 |urls.py | Registers API routes under /api/accounts/ and /schedule/|
 
 
-### 2.3.3 **API Endpoints**
+### 2.3.3. **API Endpoints**
 (pose part api is not yet implemented)
 |Method | Endpoint | Description | Auth | Request Body | Response|
 |-- | -- | -- | -- | -- | --|
@@ -298,8 +298,9 @@ SportsFragment AiCoachFragment TrainingFragment ShoppingFragment UserFragment
 |POST | /pose/session/ | Start or update a live pose estimation session (sync with training plan) | ✅ | { "sessionId": 12, "exerciseType": "plank", "status": "start" } | { "message": "Session started", "sessionId": 12 }|
 |POST | /pose/feedback/ | Send AI Coach feedback summary after session | ✅ | { "sessionId": 12, "avgScore": 0.88, "duration": 300, "reps": 20, "feedback": "Good form, slight hip drop" } | { "message": "Feedback saved" }|
 
+#### 참고: [Postman Collection 링크](https://thoner-team16.postman.co/workspace/Team16~b1f67106-fb88-4589-81ba-82b0c2388639/collection/48567760-80b27f25-4ebb-445a-ac9c-5aff701ddfd5?action=share&source=collection_link&creator=48567760)
 
-### 2.3.4 DB
+### 2.3.4. DB
 |Table | Fields | Relationships|
 |-- | -- | -- |
 |accounts | id, name, email, password, date_joined | N/A|
