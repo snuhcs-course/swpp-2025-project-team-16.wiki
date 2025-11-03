@@ -208,3 +208,25 @@
 - ✅ Yesterday: backend api 명세 작성 및 req/spec 수정
 - 🔧 Today: Server part 관련 작업 후 Test code 작성 후, iter4부터는 pose에 합류 예정
 - ⚠️ Blockers: 시험이 코앞!
+
+---
+## Date: 2025-11-03 (13:30 - 13:50)
+### 👤 이선재 (UI & DB)
+- ✅ Yesterday: UI 구현 완료, User 파트 상당 부분 Unit Test 구현 완료. 
+- 🔧 Today: backend 파트 구현 및 Summary 기능 구현
+- ⚠️ Blockers: 없음
+
+### 👤 임종빈 (Pose)
+- ✅ Yesterday: VLM을 이용한 Feedback 제공 기능 구현 완료
+- 🔧 Today: counting 파트 백엔드 서버와 연동 후 testing 코드 작성 및 백엔드 파트 수정
+- ⚠️ Blockers: 없음
+
+### 👤 엄준호 (PM & Training Plan)
+- ✅ Yesterday: schedule part 관련 로직 작성, 중간 발표!
+- 🔧 Today: schedule part backend 연결 후 Test code 작성 예정
+- ⚠️ Blockers: 없음
+
+### 👤 최민서 (Backend & pose)
+- ✅ Yesterday: backend api 명세 작성 및 DB diagram 작성
+- 🔧 Today: backend part 관련 integration 작업 담당 예정
+- ⚠️ Blockers: 없음
