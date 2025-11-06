@@ -230,3 +230,13 @@
 - ✅ Yesterday: backend api 명세 작성 및 DB diagram 작성
 - 🔧 Today: backend part 관련 integration 작업 담당 예정
 - ⚠️ Blockers: 없음
+
+## Date: 2025-11-06 (19:50 - 20:50)
+TODO: 
+Test1@test.com WIREFRAME 구성 최민서
+FLank pose 구현 이선재
+Squat pose 구현 임종빈
+Schedule Backend Logic 최민서
+Unit test 구현 엄준호
+notification 구현
+
