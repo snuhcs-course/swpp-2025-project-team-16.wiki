@@ -233,10 +233,10 @@
 
 ## Date: 2025-11-06 (19:50 - 20:50)
 TODO: 
-Test1@test.com WIREFRAME 구성 최민서
-FLank pose 구현 이선재
-Squat pose 구현 임종빈
-Schedule Backend Logic 최민서
-Unit test 구현 엄준호
-notification 구현
+- Test1@test.com WIREFRAME 구성 최민서
+- FLank pose 구현 이선재
+- Squat pose 구현 임종빈
+- Schedule Backend Logic 최민서
+- Unit test 구현 엄준호
+- notification 구현
 
