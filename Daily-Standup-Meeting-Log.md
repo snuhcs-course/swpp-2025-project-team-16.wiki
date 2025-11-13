@@ -262,12 +262,14 @@ TODO:
 - ⚠️ Blockers: 없음
 
 ## Date: 2025-11-13 (19:00~21:00)
+TODO:
+
 엄준호
-Design Document Testing plan 수정
-Unit Test
+- Design Document Testing plan 수정
+- Unit Test
 임종빈
-Plank, Squat Pose logic Implementation
+- Plank, Squat Pose logic Implementation
 최민서
-WireFrame 작성 DB 작업 및 schedule logic Implementation
+- WireFrame 작성 DB 작업 및 schedule logic Implementation
 이선재
-Summary 작업 및 Lunge Pose Logic Implementation
+- Summary 작업 및 Lunge Pose Logic Implementation
