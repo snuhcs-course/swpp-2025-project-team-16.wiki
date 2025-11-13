@@ -240,3 +240,34 @@ TODO:
 - Unit test 구현 엄준호
 - notification 구현
 
+## Date: 2025-11-10 (13:30~14:00)
+### 👤 이선재 (Pose)
+- ✅ Yesterday: backend 파트 구현 + 스케줄 생성 로직 구현
+- 🔧 Today: Pose Plank 구현
+- ⚠️ Blockers: merge 필요.
+
+### 👤 임종빈 (Pose)
+- ✅ Yesterday: Pose counting logic 수정 및 Feedback 기능 백엔드 연동
+- 🔧 Today: HE 반영해서 UI 수정 및 지속 logic 수정
+- ⚠️ Blockers: 없음
+
+### 👤 엄준호 (PM & Test)
+- ✅ Yesterday: Unit Test Code 작성, HE의 피드백 반영해서 UI 수정
+- 🔧 Today: Unit Test code 지속 작성, doc 보완
+- ⚠️ Blockers: merge 필요. 
+
+### 👤 최민서 (Backend & Training Plan)
+- ✅ Yesterday: schedule ai generate 구현
+- 🔧 Today: wireframe 작성 및 schedule logic 구현
+- ⚠️ Blockers: 없음
+
+## Date: 2025-11-13 (19:00~21:00)
+엄준호
+Design Document Testing plan 수정
+Unit Test
+임종빈
+Plank, Squat Pose logic Implementation
+최민서
+WireFrame 작성 DB 작업 및 schedule logic Implementation
+이선재
+Summary 작업 및 Lunge Pose Logic Implementation
