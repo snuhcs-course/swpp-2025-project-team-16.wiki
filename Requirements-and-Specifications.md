@@ -19,6 +19,7 @@
 |Rev.3.0|2025-10-24|Focused on Correct Posture Counting & Coaching & Schedules Integration|
 |Rev.3.1|2025-11-02|Game-like PT App|
 |Rev.4.0|2025-11-12|User stories detailed|
+|Rev.4.1|2025-11-15|Wireframe|
 
 # 2. Project Abstract
 
@@ -478,30 +479,27 @@ So that I feel a sense of achievement and have clear milestones to work toward.
 
 # 7. User Interface Requirements
 
-## 7.1. Login / Sign-up Flow
-- Login via email & password  
-- Automatic login within session  
-- Sign-up requires name, email, password, sports, and skill level  
-- Validation for mismatched passwords / invalid inputs  
+📧 **Login/Authentication Sequence**
+| Screen | Description & Functionality | User Input & Actions | UI Transition (Arrow Direction) | Failure/Alternative Case Handling |
+| ------ | --------------------------- | -------------------- | ------------------------------- | --------------------------------- |
+| **Email Screen** | The entry point. Prompts the user to input their **email address**. | **Input:** Email address. **Action:** Press "Begin Quest" button. | $\rightarrow$ **Password Screen** (Registered) / $\rightarrow$ **Sign-Up Screen** (Non-registered) | **Unregistered Email:** The app checks the database. If the email is not found, it immediately navigates to the Sign-Up Screen. |
+| **Password Screen** | (Only for **Registered Users**). Displays a "Welcome back, [User Email]!" message. Prompts the user for their password. | **Input:** Password (hidden). **Action 1:** Press "Enter the Quest" button. **Action 2:** Press "Back" icon (in the top left corner). | **Action 1:** $\rightarrow$ **Roadmap Screen.**  **Action 2:** $\rightarrow$ **Email Screen.** | **Incorrect Password:** An error message like "Incorrect password. Please try again." will be displayed. |
+| **Sign-Up Screen** | (Only for **Non-registered Users**). The entered email is pre-filled/defaulted. Prompts for personal details to create a new account. | **Input:** Email (defaulted), Name, Password (must be **at least 6 characters**), Confirmation Password. **Action 1:** Press "**Continue**" button. **Action 2:** Press "**Back**" button. | **Action 1:** $\rightarrow$ **Baseline Workout Measurement Screen.** **Action 2:** $\rightarrow$ **Email Screen.** | **Password Mismatch:** If Password and Confirmation Password do not match, an error message "Passwords do not match" is displayed. **Insufficient Password Length:** If the password is less than 6 characters, an error message "Password must be at least 6 characters" is displayed. |
+| **Baseline Workout Measurement Screen** | A brief transitional screen to prepare the user for an initial measurement. | **Action:** The screen waits for **10 seconds** automatically, then prompts the user to perform the required baseline exercise (e.g., squats). | $\rightarrow$ **Roadmap Screen** (after successful baseline measure) | **User Movement:** Users must stay in a proper starting position.
 
-## 7.2. AI Pose Analysis Flow
-- Start camera session → MediaPipe detects keypoints  
-- Correct posture increases repetition count  
-- Incorrect posture → feedback only, no counting  
-- OpenAI API provides textual coaching prompts in real-time  
 
-## 7.3. Training Plan & Schedule Flow
-- View personal schedule (calendar)  
-- Create, update, delete exercise sessions  
-- AI-generated schedule automatically integrates past progress  
-- Sync to personal calendar for reminders  
+🏋️ **Main Workout Flow & Navigation**
+| Screen | Description & Functionality | User Input & Actions | Notes on Functionality & Constraints |
+| ------ | --------------------------- | -------------------- | ------------------------------------ |
+| **Roadmap Screen** | The main landing page after login/signup. Displays a **list of scheduled workouts** organized by day/date (the user's personalized workout plan). | **Action:** Click a specific day's schedule entry. | Navigates to the **Schedule Details Screen** for that specific day.
+| **Schedule Screen** | Shows a **list of pending/unexecuted workout schedules.** This list is a subset of the Roadmap. | **Action 1 (Start):** Click the "Start" button next to a scheduled workout. **Action 2 (Generate):** Click the "AI Auto-Generate" button. | **Action 1:** $\rightarrow$ **Session Screen (Pre-Training).** The target workout and count are locked/displayed. **Action 2:** Triggers the AI to create new workout entries and updates the list. |
+| **Session Screen (Pre-Training)** | The screen before a workout begins. Displays the selected workout (either chosen manually or scheduled). | **Action 1 (Intent):** Press the "Begin Training" button. $\rightarrow$ This triggers the 10-second countdown. **Action 2 (During Countdown):** User can change workout or click "Cancel Training" button. | **1. Initial State:** The countdown does not start automatically upon screen entry. **2. Countdown State:** Once the countdown starts (after Action 1), the user is **blocked from moving to any other app tab/screen.** $\rightarrow$ **Session Screen (Training)** after the countdown completes. |
+| **Session Screen (Training)** | The active workout screen. Session data is saved and analyzed. AI Coach guidance, Pose visualization, Count/Duration and XP increase. | **Action 1 (Stop):** Click the "Stop Training" button (the same button used to begin). | **In-Training Constraint:** The user is blocked from moving to any other tab/screen for the duration of the session. $\rightarrow$ **Workout History/Summary Screen** (not detailed in flow, but expected). |
 
-## 7.4. Summary / Feedback
-- After each session: summary of repetitions, posture accuracy, AI feedback  
-- Progress visualized on profile page  
-- Optionally share results with friends or social network  
 
-## 7.5. Profile & Stats
-- View username, avatar, current level, stats  
-- Edit profile info, skill level, or preferred sports  
-- See accumulated training data and historical AI feedback
+📊 **Profile, Analysis, and History**
+| Screen | Description & Functionality | User Input & Actions | Notes on Functionality & Constraints |
+| ------ | --------------------------- | -------------------- | ------------------------------------ |
+| **Pose Screen** | A dedicated screen for users to analyze and improve their form. | **Action:** User uploads an image via an "Upload Image" button or takes a photo. | The app runs the image through the pose analysis engine and displays feedback/results. |
+| **Profile & Stats Screen** | Displays the user's progress and achievements. Shows metrics like **Rank, Level, XP (Experience Points), and Total Time Exercised**. **Workout History** (Target Exercise, Count, Date, XP, etc.) is displayed directly below, requiring vertical scrolling. | **Action 1 (Ranking):** Click the "Full Rankings" button. | **Action 1:** $\rightarrow$ **Top Rankings Screen.** |
+| **Top Rankings Screen** | Displays the overall user rankings (e.g., Top 100). | **Input:** Read-only viewing. | Provides a comparative view of user performance. |
