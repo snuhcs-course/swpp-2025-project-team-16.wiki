@@ -5,6 +5,7 @@
 * [2. System Design](#2-system-design)
   * [2.1. System Architecture](#21-system-architecture)
   * [2.2. Class Diagrams and Data Models](#22-class-diagrams-and-data-models)
+    * [2.2.1. Frontend Class Diagram](#221-frontend-class-diagram)
     * [2.2.2. Backend Class Diagram](#222-backend-class-diagram)
     * [2.2.3. Database Design](#223-database-design)
   * [2.3. Implementation Details](#23-implementation-details)
@@ -24,7 +25,7 @@
 |Rev.2.1|2025-10-19|System architecture modified|
 |Rev.2.2|2025-10-19|System architecture detailed add|
 |Rev.2.3|2025-11-02|Testing Plan add|
-|Rev.2.4|2025-11-15|Backend detailed|
+|Rev.2.4|2025-11-15|Backend & Frontend for Gamified PT App|
 
 
 # 2. System Design
@@ -57,7 +58,7 @@ The system consists of a **Django-based REST API server**, a **MySQL database**,
 - Session management is handled through token-based authentication (e.g., JWT).  
 
 #### Private Schedule Management and Making GuideLine with AI
-- The Android app sends making,deleting,fetching training schedule request to the Django REST API.
+- The Android app sends making, deleting, fetching training schedule request to the Django REST API.
 - The Django server works with stored sports data in the MySQL database.
 - Further, for generating AI-based guideline, the Django server sends queries to an LLM API.
 
@@ -69,16 +70,9 @@ The system consists of a **Django-based REST API server**, a **MySQL database**,
 the counter’s state machine tracks repetitions or posture-hold duration.
 - 2D keypoints are rendered via OverlayView, and 3D visualization uses Pose3DView.
 
-####  Equipment Recommendation and Shopping Features
-- When the user accesses the “Equipment Recommendation” tab, the Django server sends a query to an **LLM API (e.g., OpenAI)**.  
-- The LLM returns recommended fitness equipment and shopping information based on user goals and activity history.  
-- The Django server reformats the LLM’s response into JSON and delivers it to the Android client.  
-- The Android app dynamically generates the UI based on the received data.  
-
 ####  Data Storage and Retrieval
-- All user profiles, workout logs, and recommendation histories are stored in the **MySQL database**.  
+- All user profiles, workout logs are stored in the **MySQL database**.  
 - Django ORM handles CRUD (Create, Read, Update, Delete) operations.  
-
 
 ### Deployment & Environment
 
@@ -94,145 +88,13 @@ the counter’s state machine tracks repetitions or posture-hold duration.
 
 ## 2.2. Class Diagrams and Data Models
 
-### UI Flow & Classes
-
-
+### 2.2.1. Frontend Class Diagram
 The system follows an **MVVM architecture** on Android.  
 It is composed of three main layers: **UI (Activity/Fragment)**, **ViewModel**, and **Model**.  
-External libraries are integrated for AI posture correction and shopping recommendation.  
+External libraries are integrated for AI posture correction.  
 
-```
+![Gamified_PT_App_Frontend_Class_Diagram](https://github.com/user-attachments/assets/044ce0ba-fdd0-44ca-b452-bc2f790661de)
 
-[ Android App (MVVM) ]
-android-studio-app/
-├── app/
-│   ├── src/main/
-│   │   ├── java/com/aisportspt/app/
-│   │   │   ├── MainActivity.kt              # 앱 메인 (BottomNavigation)
-│   │   │   ├── LoginActivity.kt             # 로그인 컨테이너
-│   │   │   │
-│   │   │   ├── model/                       # 데이터 모델
-│   │   │   │   ├── Sport.kt                 # 스포츠 데이터
-│   │   │   │   └── ShoppingItem.kt          # 쇼핑 아이템 데이터
-│   │   │   │
-│   │   │   └── ui/
-│   │   │       ├── fragments/               # 주요 화면 (Fragment 중심)
-│   │   │       │   ├── SportsFragment.kt        # 🏆 스포츠 관리
-│   │   │       │   ├── AiCoachFragment.kt       # 🤖 AI 코치
-│   │   │       │   ├── TrainingFragment.kt      # 🏋️ 훈련 계획
-│   │   │       │   ├── ShoppingFragment.kt      # 🛍 쇼핑
-│   │   │       │   ├── UserFragment.kt          # 👤 사용자 프로필
-│   │   │       │   │
-│   │   │       │   └── login/                   # 🔑 로그인/회원가입 플로우
-│   │   │       │       ├── LoginEmailFragment.kt     # Step1: 이메일 입력
-│   │   │       │       ├── LoginPasswordFragment.kt  # Step2: 비밀번호 입력
-│   │   │       │       ├── SignupStep1Fragment.kt    # Step3-1: 기본 정보
-│   │   │       │       ├── SignupStep2Fragment.kt    # Step3-2: 관심 운동
-│   │   │       │       └── SignupStep3Fragment.kt    # Step3-3: 운동 수준 → MainActivity
-│   │   │       │
-│   │   │       ├── dialogs/                 # 다이얼로그 모음
-│   │   │       │   ├── AddSessionDialogFragment.kt       # 세션 추가
-│   │   │       │   ├── AddSportDialogFragment.kt         # 스포츠 추가
-│   │   │       │   ├── CreateTrainingPlanDialogFragment.kt # 훈련 계획 생성
-│   │   │       │   ├── ModifyDateDialogFragment.kt       # 날짜 수정
-│   │   │       │   └── ModifyPlanDialogFragment.kt       # 계획 수정
-│   │   │       │
-│   │   │       ├── adapters/                # RecyclerView 어댑터
-│   │   │       │   ├── AchievementAdapter.kt
-│   │   │       │   ├── FeedbackAdapter.kt
-│   │   │       │   ├── ShoppingAdapter.kt
-│   │   │       │   ├── SportsAdapter.kt
-│   │   │       │   └── TrainingPlanAdapter.kt
-│   │   │       │
-│   │   │       └── viewmodels/
-│   │   │           └── MainViewModel.kt     # MVVM 데이터 관리
-│   |── ...
-|── ...
-|-- External Libraries
-|-- MediaPipe (real-time pose detection & analysis)
-|-- Amazon Shopping API (fetch shopping items / recommendations)
-
-
-[Server]
-
-├── accounts
-│   ├── __init__.py
-│   ├── admin.py
-│   ├── apps.py
-│   ├── migrations
-│   │   ├── __init__.py
-│   │   ├── 0001_initial.py
-│   │   └── 0002_account_groups_account_is_staff_account_is_superuser_and_more.py
-│   ├── models.py
-│   ├── serializers.py
-│   ├── tests.py
-│   ├── urls.py
-│   └── views.py
-├── manage.py
-├── README.md
-├── schedule
-│   ├── __init__.py
-│   ├── admin.py
-│   ├── apps.py
-│   ├── migrations
-│   │   ├── __init__.py
-│   │   ├── 0001_initial.py
-│   │   └── 0002_remove_schedule_userid_remove_sport_userid_and_more.py
-│   ├── models.py
-│   ├── serializers.py
-│   ├── tests.py
-│   ├── urls.py
-│   └── views.py
-└── sportify
-    ├── __init__.py
-    ├── asgi.py
-    ├── settings.py
-    ├── urls.py
-    └── wsgi.py
-
-```
-
-```
-
-            +-------------------+
-            |   LoginActivity    |
-            +-------------------+
-            | - handleLogin()    |
-            | - startSignup()    |
-            +-------------------+
-                      |
-                      v
-
-+------------------------------------------+
-|           Login Fragments                |
-+------------------------------------------+
-| LoginEmailFragment                       |
-| LoginPasswordFragment                    |
-| SignupStep1Fragment (basic info)         |
-| SignupStep2Fragment (sports interest)    |
-| SignupStep3Fragment (level)              |
-+------------------------------------------+
-
-            +-------------------+
-            |   MainActivity     |
-            +-------------------+
-            | - bottomNav()      |
-            +-------------------+
-                      |
-------------------------------------------------------
-|           |              |             |           |
-v           v              v             v           v
-
-SportsFragment AiCoachFragment TrainingFragment ShoppingFragment UserFragment
-
-* SportsFragment : Manage sports, show progress, AddSportDialog
-* AiCoachFragment : Camera preview, MediaPipe analysis, FeedbackAdapter
-* TrainingFragment : Training plan cards, Create/Modify dialogs
-* ShoppingFragment : Amazon API integration, ShoppingAdapter
-* UserFragment : Profile, settings
-
-
-```
 ![AIpose_diagram](images/AIpose_diagram.png)
 
 ### 2.2.2. Backend Class Diagram
@@ -281,22 +143,52 @@ A session linked to a schedule updates the schedule's progress only if the recor
 ---
 
 ## 2.3. Implementation Details
+
 ### 2.3.1. Frontend
 
-- **UI Layer**  
-  - `LoginActivity` and `MainActivity` control navigation.  
-  - Fragments represent core modules: Sports, AI Coach, Training, Shopping, and User Profile.  
-  - DialogFragments handle CRUD operations for training sessions and plans.  
+#### 2.3.1.1. Coaching Session State Management and Navigation Control
 
-- **ViewModel Layer**  
-  - `MainViewModel` stores UI state and interacts with models.  
+This is the most critical part of the application's state, directly impacting user experience and stability.
 
-- **Model Layer**  
-  - `Sport.kt` and `ShoppingItem.kt` define data objects.  
+- **Global Session Lock (Bottom Navigation Bar Lock):**
+    - The `AiCoachViewModel` maintains the `sessionActive` LiveData, which **consolidates** the `_sessionPreparing` (during countdown) and `_isTraining` (during workout) states.
+    - The `MainActivity` observes this `sessionActive` flag. When the value is `true`, it `disables (locks)` the Bottom Navigation Bar. This serves as a crucial **UX safeguard** to prevent users from accidentally exiting the session and interrupting the workout or data tracking.
 
-- **External Libraries**  
-  - **MediaPipe**: Provides real-time AI posture analysis through the device camera.  
-  - **Amazon Shopping API**: Supplies product info and recommendations for sports equipment.  
+- **Session Start Lifecycle:**
+    1. The user taps 'Begin Training' $\rightarrow$ `AiCoachFragment` calls `startCountdownThenBegin()`.
+    2. `coachViewModel.setSessionPreparing(true)` is called $\rightarrow$ **Navigation Lock is initiated.**
+    3. After the 10-second countdown, the `onFinish()` method calls `beginWorkout()`.
+    4. `coachViewModel.beginTraining()` is called (sends a Start Session API request to the server).
+    5. Upon successful API response $\rightarrow$ `_sessionPreparing.value = false` and `_isTraining.value = true` are set $\rightarrow$ **Training state begins and camera analysis is bound.**
+
+#### 2.3.1.2. Pose Estimation and Counter Logic
+
+This section defines the core mechanics of the real-time coaching feature, demanding high accuracy and responsiveness.
+
+- **Camera and Analysis Binding (CameraX):**
+    - The `AiCoachFragment` uses **CameraX** to manage the camera preview and image analysis (`ImageAnalysis`).
+    - `bindCameraUseCases(includeAnalyzer = true)` is only called when `isTraining == true` to activate `ImageAnalysis`. This analysis is then delegated to the `PoseLandmarkerHelper` to perform pose detection on a **background executor thread** to maintain performance.
+
+- **Dynamic Counter Instantiation:**
+    - During `beginWorkout()`, a specific counter class (e.g., `SquatCounter`, `PlankTimer`, or `LungeCounter`), which inherits from `BaseCounter`, is **dynamically instantiated** based on the `selectedExercise` key.
+    - For duration-based exercises like "plank," the fragment and ViewModel implement separate logic to track and display `SECONDS` instead of Reps, using the `PlankTimer` class.
+
+- **Tracking Lock State Machine (FSM):**
+    - A visibility-based FSM ensures the counting logic only runs when the user is properly positioned.
+    - The system checks if at least `LOWER_REQUIRED` **(5 out of 6)** lower body landmarks (hips, knees, ankles) are within the frame and have a visibility score above `VIS_THRESH` **(0.95f)**.
+    - If the visibility is poor for a sustained period (`BAD_VIS_LIMIT`), the state switches to `trackingLocked = true`, displaying a **"STEP BACK"** message to the user, thereby preventing inaccurate rep counting.
+
+#### 2.3.1.3. Schedule UI Integration and Highlighting
+
+Implementation details for efficiently displaying user goals and system-generated schedules in the `ScheduleFragment`.
+
+- **Schedule Locking in Coach Fragment:**
+    - When the `AiCoachFragment` is launched via a scheduled item (i.e., `scheduleId` is not null), the exercise selection spinner (`spinnerExercise`) is **disabled and locked** to the activity defined in the schedule. This enforces the completion of the planned workout.
+    - The `updateTargetUi()` function displays the exact target (Reps/Duration) specified in the schedule, providing a clear goal context.
+
+- **New Schedule Highlighting:**
+    - Upon successful `autoGenerateSchedules()` call, the `ScheduleViewModel` publishes the IDs of the newly created schedules to the `newlyGeneratedIds` LiveData.
+    - The `ScheduleAdapter` observes this set of IDs. It changes the **card background and stroke color** of the corresponding list items to visually highlight them for the user (e.g., using `R.color.cyan`). The ViewModel includes a built-in delay (5 seconds) to automatically clear this highlight state for a better UX.
 
 ### 2.3.2. Backend
 
