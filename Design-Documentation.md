@@ -4,8 +4,8 @@
 * [1. Document Revision History](#1-document-revision-history)
 
 * [2. System Design](#2-system-design)
-> * [2.1. System Architecture](#21-system-architecture) 
-> * [2.2. Class Diagrams](#22-class-diagrams) 
+> * [2.1. System Architecture](#21-system-architecture)
+> * [2.2. Class Diagrams and Data Models](#22-class-diagrams-and-data-models)
 > * [2.3. Implementation Details](#23-implementation-details)
 
 * [3. Testing plan](#3-testing-plan) (Upcoming)
@@ -22,6 +22,8 @@
 |Rev.2.1|2025-10-19|System architecture modified|
 |Rev.2.2|2025-10-19|System architecture detailed add|
 |Rev.2.3|2025-11-02|Testing Plan add|
+|Rev.2.4|2025-11-15|DB design detailed|
+
 
 # 2. System Design
 
@@ -88,7 +90,7 @@ the counter’s state machine tracks repetitions or posture-hold duration.
 
 ---
 
-## 2.2. Class Diagrams
+## 2.2. Class Diagrams and Data Models
 
 ### UI Flow & Classes
 
@@ -231,6 +233,45 @@ SportsFragment AiCoachFragment TrainingFragment ShoppingFragment UserFragment
 ```
 ![AIpose_diagram](images/AIpose_diagram.png)
 
+### 2.2.3. Database Design
+#### 2.2.3.1. Overview
+This database stores user information, workout schedules, sessions, feedback, and pose analysis data. It is designed to support both count-based and duration-based activities and track user progress, performance metrics.
+
+![Gamified PT App](https://github.com/user-attachments/assets/437366f8-5d5f-4a51-9caa-b9a4f3a6e7cf)
+링크: [Gamified PT App's ER diagram](https://dbdiagram.io/d/Gamified-PT-App-6904cdb66735e11170aefc01)
+
+#### 2.2.3.2. Core Entities and Descriptions
+| Table Name | Description | Key Fields | Relationships |
+| ---------- | ----------- | ---------- | ------------- |
+| accounts | Stores user profiles and overall progress metrics. | id (PK), email (Unique), name, xp, level, total_time | 1:N with schedules, sessions, feedbacks, pose_analyses |
+| schedules | Represents planned workouts. Tracks targets and progress towards them. | id (PK), user_id (FK), scheduled_date, activity, reps_target, reps_done, duration_target, duration_done, status | N:1 with accounts; 1:1 with feedbacks; 1:N with sessions, pose_analyses (optional) |
+| sessions | Records actual workout executions. Can be linked to a schedule or performed ad-hoc. | id (PK), user_id (FK), activity, reps_count, duration, schedule_id (FK) | N:1 with accounts, schedules (optional); 1:N with pose_analyses (optional) |
+| feedbacks | Stores summary feedback provided for completed schedules. | id (PK), user_id (FK), schedule_id (FK, Unique), summary_text | 1:1 with schedules |
+| pose_analyses | Detailed records of pose data, including images, technical data, and AI comments. | id (PK), user_id (FK), session_id (FK), schedule_id (FK), image_url, pose_data, ai_comment | N:1 with accounts, sessions (optional), schedules (optional) |
+
+**Activity Type:** The `activity` field uses an enumeration that currently includes: `squat`, `plank`, and `lunge`.
+
+#### 2.2.3.3. Activity-Specific Tracking Rules
+The design incorporates rules to ensure the correct performance metric fields are populated based on the activity type.
+
+##### 2.2.3.3.1. Activity Typing and Mutual Exclusivity
+The system supports two distinct measurement types:
+- Count-based activities (e.g., `squat`, `lunge`): Performance is measured by repetitions.
+    - In schedules: `reps_target` / `reps_done` are mandatory.
+    - In sessions: `reps_count` is mandatory.
+    - Duration fields (`duration_target`, `duration_done`, `duration`) are set to `0` or `NULL`.
+- Duration-based activities (e.g., `plank`): Performance is measured by time (seconds).
+    - In schedules: `duration_target` / `duration_done` are mandatory.
+    - In sessions: `duration` is mandatory.
+    - Reps fields (`reps_target`, `reps_done`, `reps_count`) are set to `0` or `NULL`.
+
+##### 2.2.3.3.2. Schedule Status Management
+The status field in the schedules table tracks the progress of a planned workout.  
+The possible states are: `planned`, `completed`, `partial`, `missed`
+- **Schedule Update Logic:**  
+A session linked to a schedule updates the schedule's progress only if the recorded performance is non-zero:  
+    - If a scheduled session records 0 repetitions or 0 duration, the linked schedule entry is not updated. The schedule's status remains as planned (or its current status), allowing the user to attempt the workout again until a non-zero session is successfully recorded or the schedule is marked as missed.
+
 ---
 
 ## 2.3. Implementation Details
@@ -301,28 +342,6 @@ SportsFragment AiCoachFragment TrainingFragment ShoppingFragment UserFragment
 
 #### 참고: [Postman Collection 링크](https://thoner-team16.postman.co/workspace/Team16~b1f67106-fb88-4589-81ba-82b0c2388639/collection/48567760-80b27f25-4ebb-445a-ac9c-5aff701ddfd5?action=share&source=collection_link&creator=48567760)
 
-### 2.3.4. DB
-|Table | Fields | Relationships|
-|-- | -- | -- |
-|accounts | id, name, email, password, date_joined | N/A|
-|schedule_user | username, email, password | Legacy user table (deprecated)|
-|schedule_sport | id, name, description, total_sessions | Many-to-Many with User|
-|schedule_session | id, title, description, difficulty_level, length, sport_id | FK → schedule_sport|
-|schedule_schedule | id, user_id, session_id, date, start_time, end_time, is_finished | FK → accounts, schedule_session|
-|schedule_sportstatus | id, user_id, sport_id, proficiency_level, last_practiced | FK → accounts, schedule_sport|
-
-
-#### Entity Relationships
-
-- Account (1) — (N) Schedule
-- Sport (1) — (N) Session
-- User (N) — (M) Sport
-- Schedule (N) — (1) Session
-
-#### Migration Layer
-
-- Fully synchronized via makemigrations / migrate
-- All relations use explicit ForeignKey or ManyToManyField with clear related_name bindings.
 ---
 
 # 3. Testing plan
