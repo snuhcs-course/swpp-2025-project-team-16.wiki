@@ -2,12 +2,12 @@
 
 ## Table of contents
 * [1. Document Revision History](#1-document-revision-history)
-
 * [2. System Design](#2-system-design)
-> * [2.1. System Architecture](#21-system-architecture)
-> * [2.2. Class Diagrams and Data Models](#22-class-diagrams-and-data-models)
-> * [2.3. Implementation Details](#23-implementation-details)
-
+  * [2.1. System Architecture](#21-system-architecture)
+  * [2.2. Class Diagrams and Data Models](#22-class-diagrams-and-data-models)
+    * [2.2.2. Backend Class Diagram](#222-backend-class-diagram)
+    * [2.2.3. Database Design](#223-database-design)
+  * [2.3. Implementation Details](#23-implementation-details)
 * [3. Testing plan](#3-testing-plan) (Upcoming)
 
 # 1. Document Revision History
@@ -22,7 +22,7 @@
 |Rev.2.1|2025-10-19|System architecture modified|
 |Rev.2.2|2025-10-19|System architecture detailed add|
 |Rev.2.3|2025-11-02|Testing Plan add|
-|Rev.2.4|2025-11-15|DB design detailed|
+|Rev.2.4|2025-11-15|Backend Class Diagram & DB design detailed|
 
 
 # 2. System Design
@@ -232,6 +232,9 @@ SportsFragment AiCoachFragment TrainingFragment ShoppingFragment UserFragment
 
 ```
 ![AIpose_diagram](images/AIpose_diagram.png)
+
+### 2.2.2. Backend Class Diagram
+![Gamified_PT_App drawio](https://github.com/user-attachments/assets/835b5563-ce48-43ba-8352-066bdf2387d4)
 
 ### 2.2.3. Database Design
 #### 2.2.3.1. Overview
