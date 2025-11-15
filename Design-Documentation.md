@@ -8,6 +8,8 @@
     * [2.2.2. Backend Class Diagram](#222-backend-class-diagram)
     * [2.2.3. Database Design](#223-database-design)
   * [2.3. Implementation Details](#23-implementation-details)
+    * [2.3.1. Frontend](#231-frontend)
+    * [2.3.2. Backend](#232-backend)
 * [3. Testing plan](#3-testing-plan) (Upcoming)
 
 # 1. Document Revision History
@@ -22,7 +24,7 @@
 |Rev.2.1|2025-10-19|System architecture modified|
 |Rev.2.2|2025-10-19|System architecture detailed add|
 |Rev.2.3|2025-11-02|Testing Plan add|
-|Rev.2.4|2025-11-15|Backend Class Diagram & DB design detailed|
+|Rev.2.4|2025-11-15|Backend detailed|
 
 
 # 2. System Design
@@ -234,14 +236,15 @@ SportsFragment AiCoachFragment TrainingFragment ShoppingFragment UserFragment
 ![AIpose_diagram](images/AIpose_diagram.png)
 
 ### 2.2.2. Backend Class Diagram
-![Gamified_PT_App drawio](https://github.com/user-attachments/assets/835b5563-ce48-43ba-8352-066bdf2387d4)
+![Gamified_PT_App drawio](https://github.com/user-attachments/assets/835b5563-ce48-43ba-8352-066bdf2387d4)  
+Link: [Gamified PT App's Backend Class Diagram](https://drive.google.com/file/d/1KSFtdMrkkE2EDeEgCG3yCgKJN2rtHL18/view?usp=sharing)
 
 ### 2.2.3. Database Design
 #### 2.2.3.1. Overview
 This database stores user information, workout schedules, sessions, feedback, and pose analysis data. It is designed to support both count-based and duration-based activities and track user progress, performance metrics.
 
-![Gamified PT App](https://github.com/user-attachments/assets/437366f8-5d5f-4a51-9caa-b9a4f3a6e7cf)
-링크: [Gamified PT App's ER diagram](https://dbdiagram.io/d/Gamified-PT-App-6904cdb66735e11170aefc01)
+![Gamified PT App](https://github.com/user-attachments/assets/437366f8-5d5f-4a51-9caa-b9a4f3a6e7cf)  
+Link: [Gamified PT App's ER diagram](https://dbdiagram.io/d/Gamified-PT-App-6904cdb66735e11170aefc01)
 
 #### 2.2.3.2. Core Entities and Descriptions
 | Table Name | Description | Key Fields | Relationships |
@@ -295,55 +298,78 @@ A session linked to a schedule updates the schedule's progress only if the recor
   - **MediaPipe**: Provides real-time AI posture analysis through the device camera.  
   - **Amazon Shopping API**: Supplies product info and recommendations for sports equipment.  
 
-- **Future Database (Optional)**  
-  - `User(id, name, email, password, level)`  
-  - `Sport(id, name, level, progress)`  
-  - `TrainingPlan(id, userId, date, exercises)`  
-  - `ShoppingItem(id, name, category, price, link)`
-
-
 ### 2.3.2. Backend
 
 #### Framework
-
 - Django (Python) + Django REST Framework
-- MySQL 8.0 as the relational database.
-- Authentication via JWT tokens.
-- Deployed on local GPU server accessible via SSH tunnel (port 2204).
+- MySQL 8.0 as the relational database
+- JWT Authentication
+- Deployed on GPU server via SSH tunnel (port 2204)
 
 #### Architecture
-
-- accounts app handles authentication and user registration.
-- schedule app manages user-specific schedules, sessions, and sports.
-- Django ORM used for all data access; REST API endpoints return JSON responses.
-- PyJWT library provides secure, expiring tokens for authentication.
+- accounts app: authentication & user registration
+- schedule app: user schedules, sessions, feedbacks
+- Django ORM + REST API JSON
+- PyJWT for tokens
 
 |Module | Responsibility|
 |-- | --|
-|accounts/models.py | Defines Account model extending AbstractBaseUser|
-|accounts/views.py | Handles signup, login, and email verification APIs|
-|schedule/models.py | Defines Schedule, Session, Sport, and related status models|
-|schedule/views.py | Implements authenticated CRUD operations for user-specific schedules|
+|accounts/models.py | Defines Account model extending AbstractBaseUser |
+|accounts/views.py | Handles signup, login, and email verification APIs |
+|schedule/models.py | Defines Schedule, Session, Feedback, and related status models |
+|schedule/views.py | Implements authenticated CRUD operations for user-specific workouts |
 |urls.py | Registers API routes under /api/accounts/ and /schedule/|
 
+#### API Specification
+**Base URL:** `http://147.46.78.29/api/v1`  
+**Authentication:** JWT Bearer token required for protected endpoints
 
-### 2.3.3. **API Endpoints**
-(pose part api is not yet implemented)
-|Method | Endpoint | Description | Auth | Request Body | Response|
-|-- | -- | -- | -- | -- | --|
-|POST | /api/accounts/check_email/ | Check if an email exists | ❌ | { "email": "user@example.com" } | { "exists": true/false }|
-|POST | /api/accounts/signup/ | Register new user | ❌ | { "name": "...", "email": "...", "password": "..." } | { "message": "Signup success" }|
-|POST | /api/accounts/login/ | Login and receive JWT | ❌ | { "email": "...", "password": "..." } | { "token": "...", "name": "..." }|
-|GET | /schedule/ | Fetch schedules of logged-in user | ✅ | – | [ { "id": 1, "name": "드라이버 연습", "date": "2025-10-18", ... } ]|
-|POST | /schedule/ | Create a new schedule | ✅ | { "sessionId": 3, "date": "2025-10-18", "startTime": "09:00:00", "endTime": "10:30:00" } | { "message": "Schedule created successfully" }|
-|DELETE | /schedule/?id= | Delete a schedule | ✅ | – | { "message": "Schedule deleted successfully" }|
-|POST | /pose/upload/ | Upload raw landmark data from on-device model for optional logging or analysis | ✅ | { "userId": 3, "exerciseType": "pushup", "landmarks": [ { "x": 0.52, "y": 0.73, "z": -0.14 }, ... ] } | { "message": "Pose data received" }|
-|POST | /pose/evaluate/ | Evaluate correctness of a single frame or sequence (server-side optional) | ✅ | { "exerciseType": "squat", "landmarks": [ ... ], "frameIndex": 42 } | { "score": 0.92, "feedback": "Keep your back straight" }|
-|GET | /pose/models/ | Retrieve available on-device model metadata (version, size, keypoint schema) | ❌ | – | [ { "model": "PoseLandmarker", "version": "0.10.2", "keypoints": 33 } ]|
-|POST | /pose/session/ | Start or update a live pose estimation session (sync with training plan) | ✅ | { "sessionId": 12, "exerciseType": "plank", "status": "start" } | { "message": "Session started", "sessionId": 12 }|
-|POST | /pose/feedback/ | Send AI Coach feedback summary after session | ✅ | { "sessionId": 12, "avgScore": 0.88, "duration": 300, "reps": 20, "feedback": "Good form, slight hip drop" } | { "message": "Feedback saved" }|
 
-#### 참고: [Postman Collection 링크](https://thoner-team16.postman.co/workspace/Team16~b1f67106-fb88-4589-81ba-82b0c2388639/collection/48567760-80b27f25-4ebb-445a-ac9c-5aff701ddfd5?action=share&source=collection_link&creator=48567760)
+
+**1. Accounts**  
+| Endpoint | Method | Auth | Request Body | Response | Status Codes | Description |
+| -------- | ------ | ---- | ------------ | -------- | ------------ | ----------- |
+| /accounts/check_email/ | POST | No | ```{ "email": "user@example.com" }``` | ```{ "exists": true/false }``` | 200 | Check if email is already registered. |
+| /accounts/signup/ | POST | No | ```{ "email": "...", "name": "...", "password": "..." }``` | ```{ "message": "Signup success!", "token": "..." }```  | 201, 400 | Register a new account. |
+| /accounts/login/ | POST | No | ```{ "email": "...", "password": "..." }``` | ```{ "token": "...", "name": "...", "level": 1, "xp": 10 }``` | 200, 400, 401 | Get logged-in user info & Obtain JWT tokens. |
+| /accounts/update_initial_reps/ | PATCH | Yes | ```{ "initial_reps": 10 }``` | ```{ "message": "Initial reps saved successfully", "initial_reps": 10 }``` | 200, 400 | Set initial exercise reps (used once). |
+| /accounts/rankings/ | GET | Yes | None | List of users with ranks | 200 | Get user rankings by level, total time, XP. |
+
+**2. Schedules**  
+| Endpoint | Method | Auth | Request Body | Response | Status Codes | Description |
+| -------- | ------ | ---- | ------------ | -------- | ------------ | ----------- |
+| /schedules/ | GET | Yes | None | List of schedule objects | 200 | Retrieve all schedules for the user. Optional query param: `status`.
+| /schedules/ | POST | Yes | ```{ "scheduled_date": "2025-11-02", "start_time": "07:00:00", "end_time": "07:30:00", "activity": "squat", "reps_target": 20 }``` | Created schedule object | 201, 400 | Create a schedule manually. |
+| /schedules/<schedule_id>/ | PATCH | Yes | Partial schedule fields | Updated schedule object | 200, 400, 404 | Update schedule fields (partial allowed). |
+| /schedules/<schedule_id>/ | DELETE | Yes | None | ```{ "message": "Schedule deleted successfully" }``` | 200, 404 | Delete a schedule. |
+| /schedules/auto-generate/ | POST | Yes | None | List of created schedules | 201, 500, 503 | AI-powered auto-generation of schedules. |
+
+**3. Sessions**  
+| Endpoint | Method | Auth | Request Body | Response | Status Codes | Description |
+| -------- | ------ | ---- | ------------ | -------- | ------------ | ----------- |
+| /sessions/start/ | POST | Yes | ```{ "activity": "squat", "schedule_id": 1 (optional) }``` | Created session object | 201, 400 | Start a session. Returns session with ID. |
+| /sessions/<session_id>/end/ | PATCH | Yes | ```{ "reps_count": 20 }``` | Updated session object, XP added, feedback generated if linked to schedule | 200, 400, 404 | End a session, update reps/duration, auto-generate feedback. |
+| /sessions/ | GET | Yes | None | List of session objects | 200 | Retrieve all sessions for the user. |
+| /sessions/<session_id>/pose-analyses/ | GET | Yes | None | List of pose analyses for the session | 200, 404 | Retrieve all pose analyses for a session. |
+
+
+**4. Feedbacks**  
+| Endpoint | Method | Auth | Request Body | Response | Status Codes | Description |
+| -------- | ------ | ---- | ------------ | -------- | ------------ | ----------- |
+| /feedbacks/<schedule_id>/ | GET | Yes | None | Feedback object | 200, 404 | Retrieve feedback for a specific schedule.
+
+**5. Pose Analysis**  
+| Endpoint | Method | Auth | Request Body | Response | Status Codes | Description |
+| -------- | ------ | ---- | ------------ | -------- | ------------ | ----------- |
+| /pose-analysis/upload/ | POST | Yes | Form-data: image file, optional session_id or schedule_id | { "id": 101, "status": "processing", "ai_comment": null } | 201, 400 | Upload image for pose analysis. |
+| /pose-analysis/<pose_analysis_id>/ | GET | Yes | None | Pose analysis result object | 200, 404 | Retrieve result of a specific pose analysis. |
+
+- Date format: ```YYYY-MM-DD```; time format: ```HH:MM:SS```
+- All authenticated endpoints require ```Authorization: Bearer <token>```
+- Feedback is auto-generated when sessions are linked to schedules
+- AI-generated schedules are limited in number to avoid user overload
+
+Link: [Postman Collection](https://thoner-team16.postman.co/workspace/Team16~b1f67106-fb88-4589-81ba-82b0c2388639/collection/48567760-80b27f25-4ebb-445a-ac9c-5aff701ddfd5?action=share&source=collection_link&creator=48567760)
 
 ---
 
