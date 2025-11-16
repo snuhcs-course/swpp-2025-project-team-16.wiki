@@ -4,6 +4,9 @@
 * [1. Document Revision History](#1-document-revision-history)
 * [2. System Design](#2-system-design)
   * [2.1. System Architecture](#21-system-architecture)
+    * [2.1.1. High-Level Architecture](#211-high-level-architecture)
+    * [2.1.2. Component Description and Design Patterns](#212-component-description-and-design-patterns)
+    * [2.1.3. Key Feature Data Flows and Latency](#213-key-feature-data-flows-and-latency)
   * [2.2. Class Diagrams and Data Models](#22-class-diagrams-and-data-models)
     * [2.2.1. Frontend Class Diagram](#221-frontend-class-diagram)
     * [2.2.2. Backend Class Diagram](#222-backend-class-diagram)
@@ -33,57 +36,39 @@
 
 ## 2.1. System Architecture
 
-### Overview
+### 2.1.1. High-Level Architecture
 
-The system consists of a **Django-based REST API server**, a **MySQL database**, and an **Android application (client)**, forming a local backend–frontend architecture. All backend logic runs on a **local GPU server**, where both the Django server and MySQL instance are executed concurrently.  Core business logic — including **user authentication, data management, and LLM integration** — is processed on the server, while the Android client communicates via RESTful APIs.
+The Gamified PT App is designed to provide users with a comprehensive personal training experience through a mobile application, featuring real-time pose correction, AI-driven feedback, automated schedule generation, and gamified elements.
 
-![System Diagram](images/System.png)
+The system utilizes a Client-Server Architecture to balance the need for low-latency, real-time feedback with the computational demands of advanced AI analysis and scheduling. The Android client adheres to the MVVM (Model-View-ViewModel) pattern for maintainable, testable code, clearly separating the user interface from the business logic.
 
-### System Components
+![high_level_system_architecture_diagram](https://github.com/user-attachments/assets/85e68b5c-ca5b-40fa-bdd9-26f3d5f97660)
 
-| Component | Technology Stack | Role |
-|------------|------------------|------|
-| **Backend Server** | Django (Python) | Provides REST APIs and handles business logic |
-| **Database** | MySQL | Stores user information and service data |
-| **Client Application** | Android (Kotlin) | Manages user interface and client-side logic |
-| **LLM API Integration** | OpenAI / Other APIs | Provides AI-generated exercise equipment recommendations and shopping tab content |
-| **Pose Estimation Module** | On-device ML Model (MediaPipe, MoveNet, etc.) | Performs real-time posture recognition on the client device (no GPU required) |
+**Key Components in the Diagram:**  
+1. **Client (Android App)**
+2. **Backend Server (Django)**
+3. **Remote Database (MySQL)**
+4. **On-Device Pose Estimation (MediaPipe)**
+5. **Backend Pose Analysis (Pose VLM Model)**
+6. **External Intelligence (OpenAI API)**
 
----
 
-### System Flow
+### 2.1.2. Component Description and Design Patterns
 
-####  User Authentication and Data Management
-- The Android app sends signup and login requests to the Django REST API.  
-- The Django server validates and stores user data in the MySQL database.  
-- Session management is handled through token-based authentication (e.g., JWT).  
+| Component | Role & Function | Architectural Pattern | Location |
+| --------- | --------------- | --------------------- | -------- |
+| Android App | User Interface, Real-Time Feedback, API Requests, On-Device Processing. | MVVM (Model-View-ViewModel) | Client Device |
+| Django Server | Business Logic, Data Management, External API Orchestration (VLM, OpenAI), Endpoint Management. | Multi-Tier/Client-Server | Remote Server |
+|MySQL DB | Persistent Storage for User Profiles, Workout History, and Generated Schedules. | - | Remote Server (Co-located with Django) |
 
-#### Private Schedule Management and Making GuideLine with AI
-- The Android app sends making, deleting, fetching training schedule request to the Django REST API.
-- The Django server works with stored sports data in the MySQL database.
-- Further, for generating AI-based guideline, the Django server sends queries to an LLM API.
 
-####  Pose Estimation (On-device)
-- Real-time pose estimation is handled entirely on the Android client using MediaPipe PoseLandmarker.
-- Each camera frame is processed through PoseLandmarkerHelper, returning 33 body landmarks (x, y, z).
-- AiCoachFragment smooths these landmarks (smoothPose()) and forwards them to the active BaseCounter.
-- Depending on the exercise type (PlankTimer, PushUpCounter, SitUpCounter, SquatCounter),
-the counter’s state machine tracks repetitions or posture-hold duration.
-- 2D keypoints are rendered via OverlayView, and 3D visualization uses Pose3DView.
+### 2.1.3. Key Feature Data Flows and Latency
 
-####  Data Storage and Retrieval
-- All user profiles, workout logs are stored in the **MySQL database**.  
-- Django ORM handles CRUD (Create, Read, Update, Delete) operations.  
-
-### Deployment & Environment
-
-| Item | Description |
-|------|--------------|
-| **Server Environment** | Local GPU server (Linux, SSH accessible) |
-| **Execution Method** | `python manage.py runserver 0.0.0.0:8000` (local deployment) |
-| **Database** | Local MySQL instance running on the same server |
-| **Model Inference** | On-device (Android), no GPU usage |
-| **LLM Communication** | API key–authenticated REST requests handled by the Django server |
+| Feature | Core Process Flow | Latency Characteristic | Primary Libraries |
+| ------- | ----------------- | ---------------------- | ----------------- |
+| Real-Time Correction & Counting | Camera Input $\to$ MediaPipe (On-Device) $\to$ UI Feedback | Low Latency (Real-Time) | MediaPipe |
+| Advanced Pose Analysis | Photo Upload $\to$ Django $\to$ Pose VLM (Joints) $\to$ OpenAI API (Feedback) $\to$ Client | High Latency (Multi-hop API Call) | Pose VLM, OpenAI API |
+| Automated Schedule Generation | Client Request $\to$ Django (History Check) $\to$ OpenAI API (Schedule Request) $\to$ Client | Moderate Latency (API Call) | OpenAI API |
 
 ---
 
