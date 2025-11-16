@@ -11,7 +11,7 @@
   * [2.3. Implementation Details](#23-implementation-details)
     * [2.3.1. Frontend](#231-frontend)
     * [2.3.2. Backend](#232-backend)
-* [3. Testing plan](#3-testing-plan) (Upcoming)
+* [3. Testing plan](#3-testing-plan)
 
 # 1. Document Revision History
 
@@ -26,6 +26,7 @@
 |Rev.2.2|2025-10-19|System architecture detailed add|
 |Rev.2.3|2025-11-02|Testing Plan add|
 |Rev.2.4|2025-11-15|Backend & Frontend for Gamified PT App|
+|Rev.2.5|2025-11-16|Testing Plan modify|
 
 
 # 2. System Design
@@ -266,15 +267,10 @@ Link: [Postman Collection](https://thoner-team16.postman.co/workspace/Team16~b1f
 ---
 
 # 3. Testing plan
-our system follows MVVM architecture
-so we aim at testing coverage with Fragments(View), ViewModel in Android Studio
-and testing coverage with Model & API  in backend
-for unit test, each individual coders write test codes.
-only when testing coverage satisfied with criterion,  merge to dev branch.
-so Unit test will run before merging after PM approve.
-for Integration test, all participants write test code together.
-Before the iteration ends, Integration test will run and finally merge to main/demo branch.
-
-```
+- our system follows MVVM architecture
+- so we aim at testing coverage with Fragments(View), ViewModel in Android Studio and testing coverage with Model & API in backend
+- In 2025-11-16, unit tests for viewmodels in Android Studio are implemented, with Coverage 86% Line Coverage & 83% Method Coverage.
+- ![test coverage](https://github.com/snuhcs-course/swpp-2025-project-team-16/blob/iteration-4-test/docs/images/unit_test_coverage.png)
+- In iter5, we will finish integration Test then we can increase coverage with Fragments.
 
 ---
