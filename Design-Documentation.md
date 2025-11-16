@@ -255,7 +255,7 @@ Link: [Postman Collection](https://thoner-team16.postman.co/workspace/Team16~b1f
 - our system follows MVVM architecture
 - so we aim at testing coverage with Fragments(View), ViewModel in Android Studio and testing coverage with Model & API in backend
 - In 2025-11-16, unit tests for viewmodels in Android Studio are implemented, with Coverage 86% Line Coverage & 83% Method Coverage.
-- ![test coverage](https://github.com/snuhcs-course/swpp-2025-project-team-16/blob/iteration-4-test/docs/images/unit_test_coverage.png)
+- ![test coverage](https://github.com/snuhcs-course/swpp-2025-project-team-16/blob/iteration-4-demo/docs/images/unit_test_coverage.png)
 - In iter5, we will finish integration Test then we can increase coverage with Fragments.
 
 ---
