@@ -273,3 +273,20 @@ TODO:
 - WireFrame 작성 DB 작업 및 schedule logic Implementation
 이선재
 - Summary 작업 및 Lunge Pose Logic Implementation
+
+
+## Date: 2025-11-17 (13:30~14:00)
+### 👤 임종빈 (PM & Pose)
+- ✅ Yesterday: Pose & Counting UI 수정
+- 🔧 Today: HE 반영해서 UI 수정 및 지속 logic 수정, dev 브랜치 수정 필요
+- ⚠️ Blockers: 없음
+
+### 👤 엄준호 (Test)
+- ✅ Yesterday: Test code 작성 중
+- 🔧 Today: Unit Test code 지속 작성, doc 보완
+- ⚠️ Blockers: 없음
+
+### 👤 최민서 (Backend & Training Plan)
+- ✅ Yesterday: schedule ai generate 구현 + server와 연동
+- 🔧 Today: wireframe 작성 및 schedule 세부구현
+- ⚠️ Blockers: 없음
