@@ -15,6 +15,9 @@
     * [2.3.1. Frontend](#231-frontend)
     * [2.3.2. Backend](#232-backend)
 * [3. Testing plan](#3-testing-plan)
+  * [3.1. Development Testing](#31-development-testing)
+    * [3.1.1. Frontend Test](#311-frontend-test)
+    * [3.1.2. Backend Test](#312-backend-test)
 
 # 1. Document Revision History
 
@@ -30,6 +33,7 @@
 |Rev.2.3|2025-11-02|Testing Plan add|
 |Rev.2.4|2025-11-15|Backend & Frontend for Gamified PT App|
 |Rev.2.5|2025-11-16|Testing Plan modify|
+|Rev.2.6|2025-11-23|Backend Test added|
 
 
 # 2. System Design
@@ -252,10 +256,91 @@ Link: [Postman Collection](https://thoner-team16.postman.co/workspace/Team16~b1f
 ---
 
 # 3. Testing plan
+
+## 3.1. Development Test
 - our system follows MVVM architecture
 - so we aim at testing coverage with Fragments(View), ViewModel in Android Studio and testing coverage with Model & API in backend
-- In 2025-11-16, unit tests for viewmodels in Android Studio are implemented, with Coverage 86% Line Coverage & 83% Method Coverage.
-- ![test coverage](https://github.com/snuhcs-course/swpp-2025-project-team-16/blob/iteration-4-demo/docs/images/unit_test_coverage.png)
+
+### 3.1.1. Frontend Test
+- In 2025-11-16, unit tests for viewmodels in Android Studio were implemented, with Coverage 86% Line Coverage & 83% Method Coverage.
 - In iter5, we will finish integration Test then we can increase coverage with Fragments.
+- ![test coverage](https://github.com/snuhcs-course/swpp-2025-project-team-16/blob/iteration-4-demo/docs/images/unit_test_coverage.png)
+
+### 3.1.2. Backend Test
+- Setup environment
+```
+pip install pytest pytest-django pytest-cov
+```
+- Run test
+```
+pytest
+```
+Optionally,
+- add `--cov` to check coverage (limited for files imported by test, if you want to check the real coverage use `--cov=.`)
+- add `--cov-report=html` to make report
+- add `--cov-report=term` to view summary in terminal
+
+e.g.
+```
+pytest --cov=. --cov-report=term --cov-report=html
+```
+
+- Test Result
+```
+========================================================== tests coverage ===========================================================
+_________________________________________ coverage: platform linux, python 3.10.19-final-0 __________________________________________
+
+Name                                                                                  Stmts   Miss  Cover
+---------------------------------------------------------------------------------------------------------
+accounts/__init__.py                                                                      0      0   100%
+accounts/management/__init__.py                                                           0      0   100%
+accounts/management/commands/__init__.py                                                  0      0   100%
+accounts/management/commands/seed_fake_data.py                                           49     49     0%
+accounts/migrations/0001_initial.py                                                       5      0   100%
+accounts/migrations/__init__.py                                                           0      0   100%
+accounts/models.py                                                                       34      2    94%
+accounts/serializers.py                                                                  10      0   100%
+accounts/tests/test_accounts_models.py                                                   14      0   100%
+accounts/tests/test_accounts_views.py                                                    53      0   100%
+accounts/urls.py                                                                          3      0   100%
+accounts/views.py                                                                        75      1    99%
+conftest.py                                                                              14      0   100%
+factories/schedule_factory.py                                                            30      0   100%
+factories/user_factory.py                                                                15      1    93%
+manage.py                                                                                11     11     0%
+pose/__init__.py                                                                          0      0   100%
+pose/migrations/0001_initial.py                                                           7      0   100%
+pose/migrations/__init__.py                                                               0      0   100%
+pose/models.py                                                                           12      0   100%
+pose/serializers.py                                                                       7      0   100%
+pose/tests.py                                                                             1      1     0%
+pose/tests/test_pose_views.py                                                            57      0   100%
+pose/urls.py                                                                              3      0   100%
+pose/views.py                                                                            94     46    51%
+schedule/__init__.py                                                                      0      0   100%
+schedule/migrations/0001_initial.py                                                       8      0   100%
+schedule/migrations/0002_alter_schedule_activity_alter_session_activity_and_more.py       5      0   100%
+schedule/migrations/0003_alter_feedback_summary_text.py                                   4      0   100%
+schedule/migrations/__init__.py                                                           0      0   100%
+schedule/models.py                                                                       63      9    86%
+schedule/serializers.py                                                                  47      5    89%
+schedule/tasks.py                                                                        23      2    91%
+schedule/tests/test_schedule_models.py                                                   16      0   100%
+schedule/tests/test_schedule_tasks.py                                                    19      0   100%
+schedule/tests/test_schedule_views.py                                                    62      0   100%
+schedule/urls.py                                                                          3      0   100%
+schedule/utils/feedback.py                                                               21      7    67%
+schedule/views.py                                                                       242     68    72%
+sportify/__init__.py                                                                      2      0   100%
+sportify/celery.py                                                                        8      0   100%
+sportify/settings.py                                                                     33      0   100%
+sportify/urls.py                                                                          3      0   100%
+sportify/wsgi.py                                                                          4      4     0%
+tests/test_integration_schedules.py                                                      12      0   100%
+---------------------------------------------------------------------------------------------------------
+TOTAL                                                                                  1069    206    81%
+Coverage HTML written to dir htmlcov
+======================================================== 27 passed in 11.55s ========================================================
+```
 
 ---
