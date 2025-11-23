@@ -46,7 +46,7 @@ The Gamified PT App is designed to provide users with a comprehensive personal t
 
 The system utilizes a Client-Server Architecture to balance the need for low-latency, real-time feedback with the computational demands of advanced AI analysis and scheduling. The Android client adheres to the MVVM (Model-View-ViewModel) pattern for maintainable, testable code, clearly separating the user interface from the business logic.
 
-![high_level_system_architecture_diagram](https://github.com/user-attachments/assets/85e68b5c-ca5b-40fa-bdd9-26f3d5f97660)
+![system_architecture_corrected](https://github.com/user-attachments/assets/9b04f011-6a95-4ece-8265-9728d4d4b85a)
 
 **Key Components in the Diagram:**  
 1. **Client (Android App)**
