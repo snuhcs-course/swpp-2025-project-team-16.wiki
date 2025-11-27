@@ -290,3 +290,26 @@ TODO:
 - ✅ Yesterday: schedule ai generate 구현 + server와 연동
 - 🔧 Today: wireframe 작성 및 schedule 세부구현
 - ⚠️ Blockers: 없음
+
+
+## Date: 2025-11-24 (13:30~14:00)
+### 👤 임종빈 (PM & Pose)
+- ✅ Yesterday: Exercise 후 자동으로 촬영된 이미지들 중 선정하여 pose evaluation을 받는 feature
+- 🔧 Today: Evaluation result 저장 logic
+- ⚠️ Blockers: 없음
+
+### 👤 엄준호 (Test)
+- ✅ Yesterday: Unit Test code 거의 마무리 
+- 🔧 Today: Integratoin Test code 작성, doc 보완
+- ⚠️ Blockers: 코드가 계속 바뀌어서 test 코드도 계속 바꿔야함
+
+### 👤 최민서 (Backend & Training Plan)
+- ✅ Yesterday: scehdule fragment 내용을 journey fragment에 통합
+- 🔧 Today: level system, history 
+- ⚠️ Blockers: 없음
+
+### 👤 이선재 (Pose)
+- ✅ Yesterday: lunge logic 수정
+- 🔧 Today: wireframe, poster
+- ⚠️ Blockers: 지난주 work follow up 필요
+
