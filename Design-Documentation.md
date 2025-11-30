@@ -1,4 +1,4 @@
-# Project: Sportify
+# Project: FitQuest
 
 ## Table of contents
 * [1. Document Revision History](#1-document-revision-history)
