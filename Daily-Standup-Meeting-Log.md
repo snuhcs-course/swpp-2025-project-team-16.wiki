@@ -291,6 +291,22 @@ TODO:
 - 🔧 Today: wireframe 작성 및 schedule 세부구현
 - ⚠️ Blockers: 없음
 
+## Date: 2025-11-20 (19:00~21:00)
+### 👤 임종빈 (PM & Pose)
+- ✅ Yesterday: dev 브랜치 수정완료
+- 🔧 Today: counter refactor
+- ⚠️ Blockers: 없음
+
+### 👤 엄준호 (Test)
+- ✅ Yesterday: unit test 거의 끝남
+- 🔧 Today: integration test도 시작해야함
+- ⚠️ Blockers: 없음
+
+### 👤 최민서 (Backend & Training Plan)
+- ✅ Yesterday: schedule ai generation
+- 🔧 Today: ai powered daily feedback
+- ⚠️ Blockers: 없음
+
 
 ## Date: 2025-11-24 (13:30~14:00)
 ### 👤 임종빈 (PM & Pose)
@@ -299,12 +315,12 @@ TODO:
 - ⚠️ Blockers: 없음
 
 ### 👤 엄준호 (Test)
-- ✅ Yesterday: Unit Test code 거의 마무리 
-- 🔧 Today: Integratoin Test code 작성, doc 보완
+- ✅ Yesterday: Unit Test code 완료
+- 🔧 Today: Integration Test code 작성, doc 보완
 - ⚠️ Blockers: 코드가 계속 바뀌어서 test 코드도 계속 바꿔야함
 
 ### 👤 최민서 (Backend & Training Plan)
-- ✅ Yesterday: scehdule fragment 내용을 journey fragment에 통합
+- ✅ Yesterday: schedule fragment 내용을 journey fragment에 통합
 - 🔧 Today: level system, history 
 - ⚠️ Blockers: 없음
 
@@ -312,4 +328,25 @@ TODO:
 - ✅ Yesterday: lunge logic 수정
 - 🔧 Today: wireframe, poster
 - ⚠️ Blockers: 지난주 work follow up 필요
+
+## Date: 2025-11-27 (19:00~21:00)
+### 👤 임종빈 (PM & Pose)
+- ✅ Yesterday: schedule sheet 수정
+- 🔧 Today: counter 리팩토링, UAT 작성
+- ⚠️ Blockers: 없음
+
+### 👤 엄준호 (Test)
+- ✅ Yesterday: Integration test 코드 시작
+- 🔧 Today: Integration Test code 작성, UAT 작성
+- ⚠️ Blockers: android 라이브러리 오류 (수정완료)
+
+### 👤 최민서 (Backend & Training Plan)
+- ✅ Yesterday: daily feedback, UI 수정
+- 🔧 Today: unauthorized token 오류 해결
+- ⚠️ Blockers: unauthorized token 오류
+
+### 👤 이선재 (Pose)
+- ✅ Yesterday: UI 수정
+- 🔧 Today: wireframe, poster
+- ⚠️ Blockers: 없는 음
 
