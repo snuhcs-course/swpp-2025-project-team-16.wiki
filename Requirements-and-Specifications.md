@@ -482,10 +482,10 @@ So that I feel a sense of achievement and have clear milestones to work toward.
 # 7. User Interface Requirements
 
 ### Main wireframe
-[wireframe.pdf](https://github.com/user-attachments/files/23839599/wireframe.pdf)
+![My First Board (1)](https://github.com/user-attachments/assets/61a4b02a-3974-4966-ae7d-98b939027fd3)
 
 📧 **Login/Authentication Sequence**
-[login.pdf](https://github.com/user-attachments/files/23839636/login.pdf)
+![제목 없음 (1)](https://github.com/user-attachments/assets/bb32bfc8-a76f-4bf8-9682-f5c594967787)
 
 | Screen | Description & Functionality | User Input & Actions | UI Transition (Arrow Direction) | Failure/Alternative Case Handling |
 | ------ | --------------------------- | -------------------- | ------------------------------- | --------------------------------- |
@@ -496,6 +496,7 @@ So that I feel a sense of achievement and have clear milestones to work toward.
 
 
 🏋️ **Main Workout Flow & Navigation**
+![제목 없음 (3)](https://github.com/user-attachments/assets/5b8e250b-6875-4259-9bf5-b6cd8fd8ae8c)
 
 | Screen | Description & Functionality | User Input & Actions | Notes on Functionality & Constraints |
 | ------ | --------------------------- | -------------------- | ------------------------------------ |
@@ -505,6 +506,8 @@ So that I feel a sense of achievement and have clear milestones to work toward.
 
 
 📊 **Profile, Analysis, and History**
+![제목 없음 (2)](https://github.com/user-attachments/assets/a2fbf40b-2421-4f41-84e9-6e1092a0853e)
+
 | Screen | Description & Functionality | User Input & Actions | Notes on Functionality & Constraints |
 | ------ | --------------------------- | -------------------- | ------------------------------------ |
 | **Pose Screen** | A dedicated screen for users to analyze and improve their form. | **Action:** User uploads an image via an "Upload Image" button or takes a photo. | The app runs the image through the pose analysis engine and displays feedback/results. |
