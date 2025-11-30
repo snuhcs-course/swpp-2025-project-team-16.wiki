@@ -312,7 +312,7 @@ pose/__init__.py                                                                
 pose/migrations/0001_initial.py                                                           7      0   100%
 pose/migrations/__init__.py                                                               0      0   100%
 pose/models.py                                                                           12      0   100%
-pose/serializers.py                                                                       7      0   100%
+pose/serializers.py                                                                      18      2    89%
 pose/tests.py                                                                             1      1     0%
 pose/tests/test_pose_views.py                                                            57      0   100%
 pose/urls.py                                                                              3      0   100%
@@ -321,26 +321,30 @@ schedule/__init__.py                                                            
 schedule/migrations/0001_initial.py                                                       8      0   100%
 schedule/migrations/0002_alter_schedule_activity_alter_session_activity_and_more.py       5      0   100%
 schedule/migrations/0003_alter_feedback_summary_text.py                                   4      0   100%
+schedule/migrations/0004_dailysummary.py                                                  6      0   100%
 schedule/migrations/__init__.py                                                           0      0   100%
-schedule/models.py                                                                       63      9    86%
-schedule/serializers.py                                                                  47      5    89%
+schedule/models.py                                                                       72      7    90%
+schedule/serializers.py                                                                  52      4    92%
+schedule/services/daily_summary_ai_service.py                                            80     33    59%
+schedule/services/schedule_ai_service.py                                                 45      2    96%
 schedule/tasks.py                                                                        23      2    91%
+schedule/tests/test_daily_summary_ai_service.py                                          46      0   100%
+schedule/tests/test_schedule_ai_service.py                                               44      0   100%
 schedule/tests/test_schedule_models.py                                                   16      0   100%
-schedule/tests/test_schedule_tasks.py                                                    19      0   100%
-schedule/tests/test_schedule_views.py                                                    62      0   100%
+schedule/tests/test_schedule_tasks.py                                                    16      0   100%
+schedule/tests/test_schedule_views.py                                                    79      0   100%
 schedule/urls.py                                                                          3      0   100%
-schedule/utils/feedback.py                                                               21      7    67%
-schedule/views.py                                                                       242     68    72%
+schedule/views.py                                                                       187     48    74%
 sportify/__init__.py                                                                      2      0   100%
 sportify/celery.py                                                                        8      0   100%
-sportify/settings.py                                                                     33      0   100%
+sportify/settings.py                                                                     35      0   100%
 sportify/urls.py                                                                          3      0   100%
 sportify/wsgi.py                                                                          4      4     0%
-tests/test_integration_schedules.py                                                      12      0   100%
+tests/test_integration_schedules.py                                                       3      0   100%
 ---------------------------------------------------------------------------------------------------------
-TOTAL                                                                                  1069    206    81%
+TOTAL                                                                                  1246    213    83%
 Coverage HTML written to dir htmlcov
-======================================================== 27 passed in 11.55s ========================================================
+======================================================== 39 passed in 25.49s ========================================================
 ```
 
 ---
