@@ -34,6 +34,7 @@
 |Rev.2.4|2025-11-15|Backend & Frontend for Gamified PT App|
 |Rev.2.5|2025-11-16|Testing Plan modify|
 |Rev.2.6|2025-11-23|Backend Test added|
+|Rev.2.7|2025-11-30|Backend DB model & API spec updated|
 
 
 # 2. System Design
@@ -88,14 +89,17 @@ External libraries are integrated for AI posture correction.
 ![AIpose_diagram](images/AIpose_diagram.png)
 
 ### 2.2.2. Backend Class Diagram
-![Gamified_PT_App drawio](https://github.com/user-attachments/assets/835b5563-ce48-43ba-8352-066bdf2387d4)  
+  
+![backend_class_diagram drawio](https://github.com/user-attachments/assets/f169761a-707f-4550-8e4e-93e2e0cf6338)
+
 Link: [Gamified PT App's Backend Class Diagram](https://drive.google.com/file/d/1KSFtdMrkkE2EDeEgCG3yCgKJN2rtHL18/view?usp=sharing)
 
 ### 2.2.3. Database Design
 #### 2.2.3.1. Overview
-This database stores user information, workout schedules, sessions, feedback, and pose analysis data. It is designed to support both count-based and duration-based activities and track user progress, performance metrics.
+This database stores user information, workout schedules, sessions, daily summaries, and pose analysis data. It is designed to support both count-based and duration-based activities and track user progress, performance metrics.
+ 
+![ER diagram](https://github.com/user-attachments/assets/822d6f0b-e01f-468d-80fc-d10bc486194e)
 
-![Gamified PT App](https://github.com/user-attachments/assets/437366f8-5d5f-4a51-9caa-b9a4f3a6e7cf)  
 Link: [Gamified PT App's ER diagram](https://dbdiagram.io/d/Gamified-PT-App-6904cdb66735e11170aefc01)
 
 #### 2.2.3.2. Core Entities and Descriptions
@@ -104,7 +108,7 @@ Link: [Gamified PT App's ER diagram](https://dbdiagram.io/d/Gamified-PT-App-6904
 | accounts | Stores user profiles and overall progress metrics. | id (PK), email (Unique), name, xp, level, total_time | 1:N with schedules, sessions, feedbacks, pose_analyses |
 | schedules | Represents planned workouts. Tracks targets and progress towards them. | id (PK), user_id (FK), scheduled_date, activity, reps_target, reps_done, duration_target, duration_done, status | N:1 with accounts; 1:1 with feedbacks; 1:N with sessions, pose_analyses (optional) |
 | sessions | Records actual workout executions. Can be linked to a schedule or performed ad-hoc. | id (PK), user_id (FK), activity, reps_count, duration, schedule_id (FK) | N:1 with accounts, schedules (optional); 1:N with pose_analyses (optional) |
-| feedbacks | Stores summary feedback provided for completed schedules. | id (PK), user_id (FK), schedule_id (FK, Unique), summary_text | 1:1 with schedules |
+| daily_summaries | Stores daily summary for all workouts of a user on a specific day | id (PK), user_id (FK), date, summary_text | N:1 with accounts (user_id, date unique per user) |
 | pose_analyses | Detailed records of pose data, including images, technical data, and AI comments. | id (PK), user_id (FK), session_id (FK), schedule_id (FK), image_url, pose_data, ai_comment | N:1 with accounts, sessions (optional), schedules (optional) |
 
 **Activity Type:** The `activity` field uses an enumeration that currently includes: `squat`, `plank`, and `lunge`.
@@ -168,18 +172,6 @@ This section defines the core mechanics of the real-time coaching feature, deman
     - The system checks if at least `LOWER_REQUIRED` **(5 out of 6)** lower body landmarks (hips, knees, ankles) are within the frame and have a visibility score above `VIS_THRESH` **(0.95f)**.
     - If the visibility is poor for a sustained period (`BAD_VIS_LIMIT`), the state switches to `trackingLocked = true`, displaying a **"STEP BACK"** message to the user, thereby preventing inaccurate rep counting.
 
-#### 2.3.1.3. Schedule UI Integration and Highlighting
-
-Implementation details for efficiently displaying user goals and system-generated schedules in the `ScheduleFragment`.
-
-- **Schedule Locking in Coach Fragment:**
-    - When the `AiCoachFragment` is launched via a scheduled item (i.e., `scheduleId` is not null), the exercise selection spinner (`spinnerExercise`) is **disabled and locked** to the activity defined in the schedule. This enforces the completion of the planned workout.
-    - The `updateTargetUi()` function displays the exact target (Reps/Duration) specified in the schedule, providing a clear goal context.
-
-- **New Schedule Highlighting:**
-    - Upon successful `autoGenerateSchedules()` call, the `ScheduleViewModel` publishes the IDs of the newly created schedules to the `newlyGeneratedIds` LiveData.
-    - The `ScheduleAdapter` observes this set of IDs. It changes the **card background and stroke color** of the corresponding list items to visually highlight them for the user (e.g., using `R.color.cyan`). The ViewModel includes a built-in delay (5 seconds) to automatically clear this highlight state for a better UX.
-
 ### 2.3.2. Backend
 
 #### Framework
@@ -190,66 +182,56 @@ Implementation details for efficiently displaying user goals and system-generate
 
 #### Architecture
 - accounts app: authentication & user registration
-- schedule app: user schedules, sessions, feedbacks
+- schedule app: user schedules, sessions, daily summaries
 - Django ORM + REST API JSON
 - PyJWT for tokens
-
-|Module | Responsibility|
-|-- | --|
-|accounts/models.py | Defines Account model extending AbstractBaseUser |
-|accounts/views.py | Handles signup, login, and email verification APIs |
-|schedule/models.py | Defines Schedule, Session, Feedback, and related status models |
-|schedule/views.py | Implements authenticated CRUD operations for user-specific workouts |
-|urls.py | Registers API routes under /api/accounts/ and /schedule/|
 
 #### API Specification
 **Base URL:** `http://147.46.78.29/api/v1`  
 **Authentication:** JWT Bearer token required for protected endpoints
 
-
-
 **1. Accounts**  
+
 | Endpoint | Method | Auth | Request Body | Response | Status Codes | Description |
 | -------- | ------ | ---- | ------------ | -------- | ------------ | ----------- |
-| /accounts/check_email/ | POST | No | ```{ "email": "user@example.com" }``` | ```{ "exists": true/false }``` | 200 | Check if email is already registered. |
-| /accounts/signup/ | POST | No | ```{ "email": "...", "name": "...", "password": "..." }``` | ```{ "message": "Signup success!", "token": "..." }```  | 201, 400 | Register a new account. |
-| /accounts/login/ | POST | No | ```{ "email": "...", "password": "..." }``` | ```{ "token": "...", "name": "...", "level": 1, "xp": 10 }``` | 200, 400, 401 | Get logged-in user info & Obtain JWT tokens. |
-| /accounts/update_initial_reps/ | PATCH | Yes | ```{ "initial_reps": 10 }``` | ```{ "message": "Initial reps saved successfully", "initial_reps": 10 }``` | 200, 400 | Set initial exercise reps (used once). |
-| /accounts/rankings/ | GET | Yes | None | List of users with ranks | 200 | Get user rankings by level, total time, XP. |
+| /accounts/check_email/ | POST | No | `{ "email": "user@example.com" }` | `{ "exists": true/false }` | 200 | Check if email is already registered.
+| /accounts/signup/ | POST | No | `{ "email": "...", "name": "...", "password": "..." }` | `{ "message": "Signup success!", "token": "..." }` | 201, 400 | Register a new account. |
+| /accounts/login/ | POST | No | `{ "email": "...", "password": "..." }` | `{ "token": "...", "name": "...", "level": 1, "xp": 10 }` | 200, 400 | Get logged-in user info & Obtain JWT tokens. |
+| /accounts/update_initial_reps/ | PATCH | Yes | `{ "initial_reps": 10 }` | `{ "message": "Initial reps saved successfully", "initial_reps": 10 }` | 200 | Update the initial exercise reps. |
+| /accounts/rankings/ | GET | Yes | None | List of users with ranks | 200 | Get user rankings by level, total XP. |
+| /accounts/ | GET | Yes | None | User profile info | 200 | Retrieve current user's profile including rank. |
 
 **2. Schedules**  
+
 | Endpoint | Method | Auth | Request Body | Response | Status Codes | Description |
 | -------- | ------ | ---- | ------------ | -------- | ------------ | ----------- |
-| /schedules/ | GET | Yes | None | List of schedule objects | 200 | Retrieve all schedules for the user. Optional query param: `status`.
-| /schedules/ | POST | Yes | ```{ "scheduled_date": "2025-11-02", "start_time": "07:00:00", "end_time": "07:30:00", "activity": "squat", "reps_target": 20 }``` | Created schedule object | 201, 400 | Create a schedule manually. |
-| /schedules/<schedule_id>/ | PATCH | Yes | Partial schedule fields | Updated schedule object | 200, 400, 404 | Update schedule fields (partial allowed). |
-| /schedules/<schedule_id>/ | DELETE | Yes | None | ```{ "message": "Schedule deleted successfully" }``` | 200, 404 | Delete a schedule. |
-| /schedules/auto-generate/ | POST | Yes | None | List of created schedules | 201, 500, 503 | AI-powered auto-generation of schedules. |
+| /schedules/ | GET | Yes | None | List of schedule objects | 200 | Retrieve all schedules for the user. Optional query param: `status`. |
+| /schedules/auto-generate/ | POST | Yes | None | `{ "created_count": int, "dates_generated": list[str], "errors": list[dict] }` | 201 | AI-powered auto-generation of schedules. Returns created count, generated dates, and any errors. |
+| /schedules/mark-missed/ | POST | Yes | None | `{ "detail": "Missed schedules processed" }` or `{ "error": str }` | 200, 500 | Mark past schedules as missed. Returns detail on success, error on failure. |
 
 **3. Sessions**  
+
 | Endpoint | Method | Auth | Request Body | Response | Status Codes | Description |
 | -------- | ------ | ---- | ------------ | -------- | ------------ | ----------- |
-| /sessions/start/ | POST | Yes | ```{ "activity": "squat", "schedule_id": 1 (optional) }``` | Created session object | 201, 400 | Start a session. Returns session with ID. |
-| /sessions/<session_id>/end/ | PATCH | Yes | ```{ "reps_count": 20 }``` | Updated session object, XP added, feedback generated if linked to schedule | 200, 400, 404 | End a session, update reps/duration, auto-generate feedback. |
 | /sessions/ | GET | Yes | None | List of session objects | 200 | Retrieve all sessions for the user. |
-| /sessions/<session_id>/pose-analyses/ | GET | Yes | None | List of pose analyses for the session | 200, 404 | Retrieve all pose analyses for a session. |
+| /sessions/start/ | POST | Yes | `{ "activity": str, "schedule_id": int (optional) }` | Session object | 201, 400 | Start a session. Returns the created session with ID. |
+| /sessions/<session_id>/end/ | PATCH | Yes | `{ "reps_count": int (optional), "duration": int (seconds, optional), "session_duration_seconds": float }` | Session object with updated fields | 200, 400, 404 | End a session. Updates session fields, user XP, total time, last session time, and schedule status. |
 
+**4. Daily Summaries**  
 
-**4. Feedbacks**  
 | Endpoint | Method | Auth | Request Body | Response | Status Codes | Description |
 | -------- | ------ | ---- | ------------ | -------- | ------------ | ----------- |
-| /feedbacks/<schedule_id>/ | GET | Yes | None | Feedback object | 200, 404 | Retrieve feedback for a specific schedule.
+| /daily-summaries/ | GET | Yes | None | List of daily summary objects | 200 | Retrieve all daily summaries for the user. |
+| /daily-summaries/auto-generate/ | POST | Yes | None | If new summaries generated: `{ "message": "Daily summaries generated successfully.", "count": int }`  If no new summaries: `{ "message": "No new daily summaries needed." }`  On API error: `{ "error": str }` | 201, 200, 502, 503, 500 | AI-powered auto-generation of daily summaries. |
 
 **5. Pose Analysis**  
 | Endpoint | Method | Auth | Request Body | Response | Status Codes | Description |
 | -------- | ------ | ---- | ------------ | -------- | ------------ | ----------- |
-| /pose-analysis/upload/ | POST | Yes | Form-data: image file, optional session_id or schedule_id | { "id": 101, "status": "processing", "ai_comment": null } | 201, 400 | Upload image for pose analysis. |
+| /pose-analysis/upload/ | POST | Yes | Form-data: image file, optional session_id or schedule_id | `{ "id": 101, "status": "processing", "ai_comment": null }` | 201, 400 | Upload image for pose analysis. |
 | /pose-analysis/<pose_analysis_id>/ | GET | Yes | None | Pose analysis result object | 200, 404 | Retrieve result of a specific pose analysis. |
 
 - Date format: ```YYYY-MM-DD```; time format: ```HH:MM:SS```
 - All authenticated endpoints require ```Authorization: Bearer <token>```
-- Feedback is auto-generated when sessions are linked to schedules
-- AI-generated schedules are limited in number to avoid user overload
 
 Link: [Postman Collection](https://thoner-team16.postman.co/workspace/Team16~b1f67106-fb88-4589-81ba-82b0c2388639/collection/48567760-80b27f25-4ebb-445a-ac9c-5aff701ddfd5?action=share&source=collection_link&creator=48567760)
 
