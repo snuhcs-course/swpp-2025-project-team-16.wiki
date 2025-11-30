@@ -20,6 +20,8 @@
 |Rev.3.1|2025-11-02|Game-like PT App|
 |Rev.4.0|2025-11-12|User stories detailed|
 |Rev.4.1|2025-11-15|Wireframe|
+|Rev.5.0|2025-11-30|Wireframe and UI updating|
+
 
 # 2. Project Abstract
 
@@ -479,7 +481,12 @@ So that I feel a sense of achievement and have clear milestones to work toward.
 
 # 7. User Interface Requirements
 
+### Main wireframe
+[wireframe.pdf](https://github.com/user-attachments/files/23839599/wireframe.pdf)
+
 📧 **Login/Authentication Sequence**
+[login.pdf](https://github.com/user-attachments/files/23839636/login.pdf)
+
 | Screen | Description & Functionality | User Input & Actions | UI Transition (Arrow Direction) | Failure/Alternative Case Handling |
 | ------ | --------------------------- | -------------------- | ------------------------------- | --------------------------------- |
 | **Email Screen** | The entry point. Prompts the user to input their **email address**. | **Input:** Email address. **Action:** Press "Begin Quest" button. | $\rightarrow$ **Password Screen** (Registered) / $\rightarrow$ **Sign-Up Screen** (Non-registered) | **Unregistered Email:** The app checks the database. If the email is not found, it immediately navigates to the Sign-Up Screen. |
@@ -489,12 +496,13 @@ So that I feel a sense of achievement and have clear milestones to work toward.
 
 
 🏋️ **Main Workout Flow & Navigation**
+
 | Screen | Description & Functionality | User Input & Actions | Notes on Functionality & Constraints |
 | ------ | --------------------------- | -------------------- | ------------------------------------ |
 | **Roadmap Screen** | The main landing page after login/signup. Displays a **list of scheduled workouts** organized by day/date (the user's personalized workout plan). | **Action:** Click a specific day's schedule entry. | Navigates to the **Schedule Details Screen** for that specific day.
-| **Schedule Screen** | Shows a **list of pending/unexecuted workout schedules.** This list is a subset of the Roadmap. | **Action 1 (Start):** Click the "Start" button next to a scheduled workout. **Action 2 (Generate):** Click the "AI Auto-Generate" button. | **Action 1:** $\rightarrow$ **Session Screen (Pre-Training).** The target workout and count are locked/displayed. **Action 2:** Triggers the AI to create new workout entries and updates the list. |
 | **Session Screen (Pre-Training)** | The screen before a workout begins. Displays the selected workout (either chosen manually or scheduled). | **Action 1 (Intent):** Press the "Begin Training" button. $\rightarrow$ This triggers the 10-second countdown. **Action 2 (During Countdown):** User can change workout or click "Cancel Training" button. | **1. Initial State:** The countdown does not start automatically upon screen entry. **2. Countdown State:** Once the countdown starts (after Action 1), the user is **blocked from moving to any other app tab/screen.** $\rightarrow$ **Session Screen (Training)** after the countdown completes. |
-| **Session Screen (Training)** | The active workout screen. Session data is saved and analyzed. AI Coach guidance, Pose visualization, Count/Duration and XP increase. | **Action 1 (Stop):** Click the "Stop Training" button (the same button used to begin). | **In-Training Constraint:** The user is blocked from moving to any other tab/screen for the duration of the session. $\rightarrow$ **Workout History/Summary Screen** (not detailed in flow, but expected). |
+| **Pose analysis Screen ** | The pose analysis scrren. Session data is saved and analyzed. AI Coach guidance, Pose visualization, Count/Duration and XP increase. | **Action 1 (Stop):** Click the "Stop Training" button (the same button used to begin). | **In-Training Constraint:** The user is blocked from moving to any other tab/screen for the duration of the session. $\rightarrow$ **Workout History/Summary Screen** (not detailed in flow, but expected). |
+| **Profile Screen** | The history screen. This screen shows history and encourages the user with XP, ranking, and levels. | **Action 1 (Rank):** Click the "Rank" button . **Action2 :** Click a specific day's schedule entry. | |
 
 
 📊 **Profile, Analysis, and History**
