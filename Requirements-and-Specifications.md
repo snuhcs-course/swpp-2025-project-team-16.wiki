@@ -43,9 +43,9 @@ In short, the app is designed for beginners seeking a supportive, engaging, and 
 Market competitors include **Nike Training Club** and **Freeletics**.  
 These apps mainly provide workout videos and general training plans.  
 
-Sportify differentiates itself by providing **real-time AI posture correction** and **personalized, AI-driven training plans**, focused on accuracy and immediate user feedback.
+FitQuest differentiates itself by providing **real-time AI posture correction** and **personalized, AI-driven training plans**, focused on accuracy and immediate user feedback.
 
-| Feature                        | Nike Training Club | Freeletics | Sportify |
+| Feature                        | Nike Training Club | Freeletics | FitQuest |
 |--------------------------------|------------------|------------|----------|
 | Generic workout videos          | O                | O          | X        |
 | Personalized AI training plan   | X                | O          | O        |
