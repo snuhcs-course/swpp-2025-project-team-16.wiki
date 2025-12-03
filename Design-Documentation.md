@@ -35,6 +35,7 @@
 |Rev.2.5|2025-11-16|Testing Plan modify|
 |Rev.2.6|2025-11-23|Backend Test added|
 |Rev.2.7|2025-11-30|Backend DB model & API spec updated|
+|Rev.2.8|2025-12-04|Frontend class diagram updated|
 
 
 # 2. System Design
@@ -80,11 +81,9 @@ The system utilizes a Client-Server Architecture to balance the need for low-lat
 ## 2.2. Class Diagrams and Data Models
 
 ### 2.2.1. Frontend Class Diagram
-The system follows an **MVVM architecture** on Android.  
-It is composed of three main layers: **UI (Activity/Fragment)**, **ViewModel**, and **Model**.  
-External libraries are integrated for AI posture correction.  
+This class diagram represents the Android frontend architecture, showing the login flow via `LoginActivity` and its associated fragments, the transition to `MainActivity` with core fragments (`JourneyFragment`, `AiCoachFragment`, `PoseFragment`, `ProfileFragment`), and fragment-to-fragment navigation. Each fragment internally uses one or more view models and may incorporate managers or helper components. Functions shown are high-level abstractions summarizing key responsibilities and interactions, not necessarily mapping one-to-one to method implementations. Data models utilized across the frontend are also indicated, demonstrating the types of structured data exchanged between fragments, view models, and backend services. The diagram thus serves as a comprehensive high-level reference for both navigation flows and functional responsibilities within the frontend architecture. 
 
-![Gamified_PT_App_Frontend_Class_Diagram](https://github.com/user-attachments/assets/044ce0ba-fdd0-44ca-b452-bc2f790661de)
+![Frontend_class_diagram drawio](https://github.com/user-attachments/assets/743f65eb-c878-428a-8588-bd0d5b46decc)
 
 ![AIpose_diagram](images/AIpose_diagram.png)
 
