@@ -274,9 +274,6 @@ _________________________________________ coverage: platform linux, python 3.10.
 Name                                                                                  Stmts   Miss  Cover
 ---------------------------------------------------------------------------------------------------------
 accounts/__init__.py                                                                      0      0   100%
-accounts/management/__init__.py                                                           0      0   100%
-accounts/management/commands/__init__.py                                                  0      0   100%
-accounts/management/commands/seed_fake_data.py                                           49     49     0%
 accounts/migrations/0001_initial.py                                                       5      0   100%
 accounts/migrations/__init__.py                                                           0      0   100%
 accounts/models.py                                                                       34      2    94%
@@ -292,12 +289,11 @@ manage.py                                                                       
 pose/__init__.py                                                                          0      0   100%
 pose/migrations/0001_initial.py                                                           7      0   100%
 pose/migrations/__init__.py                                                               0      0   100%
-pose/models.py                                                                           12      0   100%
-pose/serializers.py                                                                      18      2    89%
-pose/tests.py                                                                             1      1     0%
-pose/tests/test_pose_views.py                                                            57      0   100%
+pose/models.py                                                                           14      0   100%
+pose/serializers.py                                                                       7      0   100%
+pose/tests/test_pose_views.py                                                            53      0   100%
 pose/urls.py                                                                              3      0   100%
-pose/views.py                                                                            94     46    51%
+pose/views.py                                                                            91     46    49%
 schedule/__init__.py                                                                      0      0   100%
 schedule/migrations/0001_initial.py                                                       8      0   100%
 schedule/migrations/0002_alter_schedule_activity_alter_session_activity_and_more.py       5      0   100%
@@ -315,17 +311,17 @@ schedule/tests/test_schedule_models.py                                          
 schedule/tests/test_schedule_tasks.py                                                    16      0   100%
 schedule/tests/test_schedule_views.py                                                    79      0   100%
 schedule/urls.py                                                                          3      0   100%
-schedule/views.py                                                                       187     48    74%
+schedule/views.py                                                                       185     47    75%
 sportify/__init__.py                                                                      2      0   100%
 sportify/celery.py                                                                        8      0   100%
-sportify/settings.py                                                                     35      0   100%
+sportify/settings.py                                                                     37      0   100%
 sportify/urls.py                                                                          3      0   100%
 sportify/wsgi.py                                                                          4      4     0%
 tests/test_integration_schedules.py                                                       3      0   100%
 ---------------------------------------------------------------------------------------------------------
-TOTAL                                                                                  1246    213    83%
+TOTAL                                                                                  1180    160    86%
 Coverage HTML written to dir htmlcov
-======================================================== 39 passed in 25.49s ========================================================
+======================================================== 36 passed in 26.61s ========================================================
 ```
 
 ---
