@@ -486,7 +486,7 @@ So that I feel a sense of achievement and have clear milestones to work toward.
 ![My First Board2](https://github.com/user-attachments/assets/70d420ab-3345-4fb7-a1b9-93267f2f1ee2)
 
 📧 **Login/Authentication Sequence**
-![제목 없음 (1)](https://github.com/user-attachments/assets/bb32bfc8-a76f-4bf8-9682-f5c594967787)
+![제목 없음 (4)](https://github.com/user-attachments/assets/c939ac76-e27a-4414-89ad-663f6de6f422)
 
 | Screen | Description & Functionality | User Input & Actions | UI Transition (Arrow Direction) | Failure/Alternative Case Handling |
 | ------ | --------------------------- | -------------------- | ------------------------------- | --------------------------------- |
