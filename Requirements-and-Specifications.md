@@ -482,7 +482,7 @@ So that I feel a sense of achievement and have clear milestones to work toward.
 # 7. User Interface Requirements
 
 ### Main wireframe
-![My First Board (1)](https://github.com/user-attachments/assets/61a4b02a-3974-4966-ae7d-98b939027fd3)
+![My First Board2](https://github.com/user-attachments/assets/70d420ab-3345-4fb7-a1b9-93267f2f1ee2)
 
 📧 **Login/Authentication Sequence**
 ![제목 없음 (1)](https://github.com/user-attachments/assets/bb32bfc8-a76f-4bf8-9682-f5c594967787)
