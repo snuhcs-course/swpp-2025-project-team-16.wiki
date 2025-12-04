@@ -21,6 +21,7 @@
 |Rev.4.0|2025-11-12|User stories detailed|
 |Rev.4.1|2025-11-15|Wireframe|
 |Rev.5.0|2025-11-30|Wireframe and UI updating|
+|Rev.5.1|2025-11-30|Wireframe and UI minor update|
 
 
 # 2. Project Abstract
