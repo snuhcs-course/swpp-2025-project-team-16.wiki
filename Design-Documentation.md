@@ -187,7 +187,7 @@ This section defines the core mechanics of the real-time coaching feature, deman
 - PyJWT for tokens
 
 #### API Specification
-**Base URL:** `http://147.46.78.29/api/v1`  
+**Base URL:** `http://147.46.78.29:8004/`  
 **Authentication:** JWT Bearer token required for protected endpoints
 
 **1. Accounts**  
