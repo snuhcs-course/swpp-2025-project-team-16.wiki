@@ -36,6 +36,7 @@
 |Rev.2.6|2025-11-23|Backend Test added|
 |Rev.2.7|2025-11-30|Backend DB model & API spec updated|
 |Rev.2.8|2025-12-04|Frontend class diagram updated|
+|Rev.2.9|2025-12-05|Backend class diagram updated|
 
 
 # 2. System Design
@@ -89,9 +90,9 @@ This class diagram represents the Android frontend architecture, showing the log
 
 ### 2.2.2. Backend Class Diagram
   
-![backend_class_diagram drawio](https://github.com/user-attachments/assets/f169761a-707f-4550-8e4e-93e2e0cf6338)
+![Backend Class Diagram drawio](https://github.com/user-attachments/assets/ec52e0df-33cc-4cd5-8801-75d1a453abb2)
 
-Link: [Gamified PT App's Backend Class Diagram](https://drive.google.com/file/d/1KSFtdMrkkE2EDeEgCG3yCgKJN2rtHL18/view?usp=sharing)
+Link: [Gamified PT App's Backend Class Diagram](https://drive.google.com/file/d/10VoPCsR3hYAceVT62t1A6T2sr6ddwcqY/view?usp=sharing)
 
 ### 2.2.3. Database Design
 #### 2.2.3.1. Overview
@@ -226,8 +227,7 @@ This section defines the core mechanics of the real-time coaching feature, deman
 **5. Pose Analysis**  
 | Endpoint | Method | Auth | Request Body | Response | Status Codes | Description |
 | -------- | ------ | ---- | ------------ | -------- | ------------ | ----------- |
-| /pose-analysis/upload/ | POST | Yes | Form-data: image file, optional session_id or schedule_id | `{ "id": 101, "status": "processing", "ai_comment": null }` | 201, 400 | Upload image for pose analysis. |
-| /pose-analysis/<pose_analysis_id>/ | GET | Yes | None | Pose analysis result object | 200, 404 | Retrieve result of a specific pose analysis. |
+| /pose-analysis/evaluate_posture/ | POST | Yes | `{ "image_base64": ..., "category": "squat", "schedule_id": int (optional), "session_id": int (optional) }` | `{ "id": 101, "good_points": "...", "improvement_points": "...", "improvement_methods": "..." }` | 201, 400, 500 | Upload image for pose analysis. |
 
 - Date format: ```YYYY-MM-DD```; time format: ```HH:MM:SS```
 - All authenticated endpoints require ```Authorization: Bearer <token>```
