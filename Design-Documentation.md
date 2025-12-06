@@ -86,7 +86,10 @@ This class diagram represents the Android frontend architecture, showing the log
 
 ![Frontend_class_diagram drawio](https://github.com/user-attachments/assets/743f65eb-c878-428a-8588-bd0d5b46decc)
 
-![AIpose_diagram](images/AIpose_diagram.png)
+---
+
+![AIpose_diagram](https://github.com/user-attachments/assets/9129cf28-6b73-4182-bbba-54307f10d383)
+
 
 ### 2.2.2. Backend Class Diagram
   
