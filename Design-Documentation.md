@@ -353,9 +353,10 @@ android{
 
 - Our objective was to achieve 80% coverage in integration testing.
 - To reach this goal, we conducted exercises such as squats, planks, and lunges on real devices.
+- Detailed information is available in the docs/results directory, where the generated HTML reports are stored.
 
 ## 3.2 Backend Test
-- Backend Test is conducted with pytest because our backend server is python-based.
+- Backend testing was performed using pytest, aligned with the Python‑based backend server architecture.
 
 ### 3.2.1 Setup environment
 ```
