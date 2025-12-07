@@ -348,7 +348,9 @@ android{
 ```
 
 ### 3.2.3 Test Result
-- ![테스트 결과](../blob/main/docs/images/integration_test_coverage.png)
+
+![테스트 결과](https://github.com/snuhcs-course/swpp-2025-project-team-16/blob/main/docs/images/integration_test_coverage.png)
+
 - Our objective was to achieve 80% coverage in integration testing.
 - To reach this goal, we conducted exercises such as squats, planks, and lunges on real devices.
 
