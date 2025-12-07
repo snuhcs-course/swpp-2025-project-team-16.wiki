@@ -37,6 +37,7 @@
 |Rev.2.7|2025-11-30|Backend DB model & API spec updated|
 |Rev.2.8|2025-12-04|Frontend class diagram updated|
 |Rev.2.9|2025-12-05|Backend class diagram updated|
+|Rev.2.10|2025-12-07|Testing plan updated|
 
 
 # 2. System Design
@@ -240,22 +241,125 @@ Link: [Postman Collection](https://thoner-team16.postman.co/workspace/Team16~b1f
 ---
 
 # 3. Testing plan
+- Our system is designed based on the MVVM architecture.
+- Accordingly, we target testing coverage for Fragments (View) and ViewModels in Android Studio, as well as Models and APIs in Django.
 
-## 3.1. Development Test
-- our system follows MVVM architecture
-- so we aim at testing coverage with Fragments(View), ViewModel in Android Studio and testing coverage with Model & API in backend
+## 3.1 Frontend Test
+- On 2025‑11‑16, unit tests for ViewModels in Android Studio were implemented, achieving 86% line coverage and 83% method coverage.
+- Subsequently, integration tests were added in Android Studio, but they did not provide coverage metrics.
+- To address this, the Jacoco tool was introduced; however, coverage reporting was not supported on Windows OS.
+- Therefore, the testing process was divided into two steps: execution on real devices and coverage reporting within the CI pipeline.
 
-### 3.1.1. Frontend Test
-- In 2025-11-16, unit tests for viewmodels in Android Studio were implemented, with Coverage 86% Line Coverage & 83% Method Coverage.
-- In iter5, we will finish integration Test then we can increase coverage with Fragments.
-- ![test coverage](https://github.com/snuhcs-course/swpp-2025-project-team-16/blob/iteration-4-demo/docs/images/unit_test_coverage.png)
 
-### 3.1.2. Backend Test
-- Setup environment
+### 3.1.1 Setup Environment
+- In order to support the build process, the necessary Gradle configuration must be defined in build.gradle.kts.
+```
+plugins{
+    id("jacoco")
+}
+android{
+    buildTypes{
+        getByName("debug") {
+            isTestCoverageEnabled=true
+        }
+    }
+    // 실제 test
+    tasks.register<JacocoReport>("jacocoAndroidTestReport") {
+        dependsOn(":app:connectedDebugAndroidTest")
+
+        reports {
+            xml.required.set(true)
+            html.required.set(true)
+        }
+
+        val fileFilter = listOf(
+            "**/R.class",
+            "**/R$*.class",
+            "**/BuildConfig.*",
+            "**/Manifest*.*",
+            "**/*Test*.*"
+        )
+
+        
+        val kotlinDebugTree = fileTree("${project(":app").buildDir}/tmp/kotlin-classes/debug") {
+            exclude(fileFilter)
+        }
+        val javaDebugTree = fileTree("${project(":app").buildDir}/intermediates/javac/debug/classes") {
+            exclude(fileFilter)
+        }
+
+
+        val mainSrc = "${project(":app").projectDir}/src/main/java"
+
+        sourceDirectories.setFrom(files(mainSrc))
+        classDirectories.setFrom(files(kotlinDebugTree, javaDebugTree))
+
+        
+        executionData.setFrom(fileTree("${project(":app").buildDir}/outputs/code_coverage/debugAndroidTest/connected/SM-S918N - 13") {
+            include("coverage.ec")
+        })
+    }
+    // .ec 파일을 통해 리포트 생성
+    tasks.register<JacocoReport>("pixel6DebugAndroidTestCoverage") {
+        reports {
+            xml.required.set(true)
+            html.required.set(true)
+        }
+
+        val fileFilter = listOf(
+            "**/R.class",
+            "**/R$*.class",
+            "**/BuildConfig.*",
+            "**/Manifest*.*",
+            "**/*Test*.*"
+        )
+
+        
+        val kotlinDebugTree = fileTree("${project(":app").buildDir}/tmp/kotlin-classes/debug") {
+            exclude(fileFilter)
+        }
+        val javaDebugTree = fileTree("${project(":app").buildDir}/intermediates/javac/debug/compileDebugJavaWithJavac/classes") {
+            exclude(fileFilter)
+        }
+
+
+        val mainSrc = "${project(":app").projectDir}/src/main/java"
+
+        sourceDirectories.setFrom(files(mainSrc))
+        classDirectories.setFrom(files(kotlinDebugTree, javaDebugTree))
+
+        
+        executionData.setFrom(fileTree(rootProject.projectDir) {
+            include("**/coverage.ec")
+        })
+
+    }
+}
+```
+
+### 3.2.2 Run test
+- for running test, use this gradle command.
+```
+./gradlew jacocoAndroidTestReport
+```
+- for making report, use this gradle command.
+```
+./gradlew pixel6DebugAndroidTestCoverage
+```
+
+### 3.2.3 Test Result
+- ![테스트 결과](../blob/main/docs/images/integration_test_coverage.png)
+- Our objective was to achieve 80% coverage in integration testing.
+- To reach this goal, we conducted exercises such as squats, planks, and lunges on real devices.
+
+## 3.2 Backend Test
+- Backend Test is conducted with pytest because our backend server is python-based.
+
+### 3.2.1 Setup environment
 ```
 pip install pytest pytest-django pytest-cov
 ```
-- Run test
+### 3.2.2 Run test
 ```
 pytest
 ```
@@ -269,7 +373,7 @@ e.g.
 pytest --cov=. --cov-report=term --cov-report=html
 ```
 
-- Test Result
+### 3.2.3 Test Result
 ```
 ========================================================== tests coverage ===========================================================
 _________________________________________ coverage: platform linux, python 3.10.19-final-0 __________________________________________
